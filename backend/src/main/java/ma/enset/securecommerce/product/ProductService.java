@@ -5,6 +5,7 @@ import ma.enset.securecommerce.common.PageResponse;
 import ma.enset.securecommerce.product.ProductDtos.ProductRequest;
 import ma.enset.securecommerce.product.ProductDtos.ProductResponse;
 import ma.enset.securecommerce.security.SecurityAudit;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,8 +26,10 @@ public class ProductService {
     @Transactional(readOnly = true)
     public PageResponse<ProductResponse> search(String search, ProductCategory category, ProductSort sort, int page, int size) {
         Set<ProductCategory> categories = category == null ? EnumSet.allOf(ProductCategory.class) : EnumSet.of(category);
-        return PageResponse.of(products.search(search.strip(), categories, PageRequest.of(page, size, sort.toSort()))
-                .map(ProductResponse::of));
+        Page<Product> found = sort == ProductSort.MEILLEURES_VENTES
+                ? products.searchBestSellers(search.strip(), categories, PageRequest.of(page, size))
+                : products.search(search.strip(), categories, PageRequest.of(page, size, sort.toSort()));
+        return PageResponse.of(found.map(ProductResponse::of));
     }
 
     @Transactional(readOnly = true)

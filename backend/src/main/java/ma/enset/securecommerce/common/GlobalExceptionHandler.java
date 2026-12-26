@@ -3,6 +3,7 @@ package ma.enset.securecommerce.common;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import ma.enset.securecommerce.security.SecurityErrorHandler;
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.io.IOException;
@@ -71,6 +73,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     void denied(AccessDeniedException e, HttpServletRequest request, HttpServletResponse response) throws IOException {
         securityErrors.handle(request, response, e);
+    }
+
+    /** Requête mal formée détectée par Tomcat (paramètre sans nom, multipart sans délimiteur...) : faute du client, pas du serveur. */
+    @ExceptionHandler({InvalidParameterException.class, MultipartException.class})
+    ProblemDetail malformed() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "La requête est invalide.");
     }
 
     @ExceptionHandler(Exception.class)

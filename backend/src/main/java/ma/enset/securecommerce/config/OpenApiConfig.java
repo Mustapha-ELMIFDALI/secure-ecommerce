@@ -12,6 +12,7 @@ import io.swagger.v3.oas.models.media.MediaType;
 import io.swagger.v3.oas.models.media.ObjectSchema;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.media.StringSchema;
+import io.swagger.v3.oas.models.responses.ApiResponse;
 import org.springdoc.core.customizers.OpenApiCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -43,6 +44,9 @@ public class OpenApiConfig {
                     new MediaType().schema(new Schema<>().$ref("#/components/schemas/Problem")));
             api.getPaths().values().stream()
                     .flatMap(path -> path.readOperations().stream())
+                    // Un jeton invalide est refusé partout, même sur une route publique.
+                    .peek(operation -> operation.getResponses().computeIfAbsent("401",
+                            code -> new ApiResponse().description("Jeton fourni mais invalide")))
                     .flatMap(operation -> operation.getResponses().entrySet().stream())
                     .forEach(response -> {
                         if (response.getKey().startsWith("4")) {

@@ -43,7 +43,8 @@ public class OrderService {
     /** Transforme le panier en commande. Prix et stock sont relus sous verrou, dans une seule transaction. */
     @Transactional
     public OrderResponse create(Long userId, CreateOrderRequest request) {
-        List<CartItem> cart = cartItems.findByUserIdOrderById(userId);
+        // Les produits ne doivent pas être chargés ici : Hibernate garderait l'ancien stock malgré le verrou.
+        List<CartItem> cart = cartItems.findByUserId(userId);
         if (cart.isEmpty()) {
             throw new ConflictException("Votre panier est vide.");
         }

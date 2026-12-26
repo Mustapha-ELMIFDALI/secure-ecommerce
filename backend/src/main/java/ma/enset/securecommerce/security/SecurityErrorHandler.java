@@ -11,14 +11,19 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.security.web.firewall.RequestRejectedException;
+import org.springframework.security.web.firewall.RequestRejectedHandler;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
+import java.util.Set;
 
 /** Réponses 401 et 403 au même format JSON que les autres erreurs, sans dire pourquoi le jeton a été refusé. */
 @Component
-public class SecurityErrorHandler implements AuthenticationEntryPoint, AccessDeniedHandler {
+public class SecurityErrorHandler implements AuthenticationEntryPoint, AccessDeniedHandler, RequestRejectedHandler {
+    private static final Set<String> METHODS = Set.of("GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS");
+
     private final JsonMapper json;
     private final SecurityAudit audit;
 
@@ -43,6 +48,18 @@ public class SecurityErrorHandler implements AuthenticationEntryPoint, AccessDen
         Long userId = authentication != null && authentication.getPrincipal() instanceof AuthenticatedUser user ? user.id() : null;
         audit.log("ACCESS_DENIED", userId, request.getMethod() + " " + request.getRequestURI() + " ip=" + request.getRemoteAddr());
         write(response, HttpStatus.FORBIDDEN, "Vous n'avez pas les droits nécessaires.");
+    }
+
+    /** URL ou méthode refusée par le pare-feu HTTP de Spring Security, avant toute règle d'accès. */
+    @Override
+    public void handle(HttpServletRequest request, HttpServletResponse response, RequestRejectedException e) throws IOException {
+        audit.log("REQUEST_REJECTED", null, "ip=" + request.getRemoteAddr());
+        if (METHODS.contains(request.getMethod())) {
+            write(response, HttpStatus.BAD_REQUEST, "La requête est invalide.");
+        } else {
+            response.setHeader(HttpHeaders.ALLOW, String.join(", ", METHODS));
+            write(response, HttpStatus.METHOD_NOT_ALLOWED, "Méthode HTTP non autorisée.");
+        }
     }
 
     private void write(HttpServletResponse response, HttpStatus status, String detail) throws IOException {

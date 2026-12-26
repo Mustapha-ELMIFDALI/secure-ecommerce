@@ -11,6 +11,9 @@ public interface CartItemRepository extends JpaRepository<CartItem, Long> {
     @EntityGraph(attributePaths = "product")
     List<CartItem> findByUserIdOrderById(Long userId);
 
+    /** Sans charger les produits : la commande doit les lire pour la première fois sous verrou. */
+    List<CartItem> findByUserId(Long userId);
+
     @EntityGraph(attributePaths = "product")
     Optional<CartItem> findByIdAndUserId(Long id, Long userId);
 

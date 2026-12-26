@@ -23,6 +23,18 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     Page<Product> search(@Param("search") String search,
                          @Param("categories") Collection<ProductCategory> categories, Pageable pageable);
 
+    /** Même recherche, classée par quantité commandée. Les commandes annulées ne comptent pas. */
+    @Query("""
+            select p from Product p
+            where (lower(p.name) like lower(concat('%', :search, '%'))
+                or lower(p.description) like lower(concat('%', :search, '%')))
+              and p.category in :categories
+            order by (select coalesce(sum(i.quantity), 0) from OrderItem i
+                      where i.productNameSnapshot = p.name and i.order.status <> OrderStatus.ANNULEE) desc, p.id
+            """)
+    Page<Product> searchBestSellers(@Param("search") String search,
+                                    @Param("categories") Collection<ProductCategory> categories, Pageable pageable);
+
     /** Verrouille les lignes le temps de la commande ; l'ordre fixe évite les interblocages. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from Product p where p.id in :ids order by p.id")

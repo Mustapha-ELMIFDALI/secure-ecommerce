@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -21,9 +22,11 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
+import java.net.URI;
 import java.time.Instant;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -36,6 +39,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -158,6 +162,15 @@ class SecurityIntegrationTest {
     }
 
     @Test
+    void leMotDePasseEstVerifieTelQuel() throws Exception {
+        String email = register();
+        for (String variant : List.of(TEST_PASSWORD.toUpperCase(), TEST_PASSWORD + " ", TEST_PASSWORD.substring(0, 12))) {
+            send(post("/api/auth/login"), credentials(email, variant)).andExpect(status().isUnauthorized());
+        }
+        send(post("/api/auth/login"), credentials(email, TEST_PASSWORD)).andExpect(status().isOk());
+    }
+
+    @Test
     void lesTentativesRepeteesSontBloqueesMemeEnParallele() throws Exception {
         String email = register();
         AtomicInteger verified = new AtomicInteger();
@@ -207,6 +220,26 @@ class SecurityIntegrationTest {
     }
 
     @Test
+    void lesMeilleuresVentesSuiventLesCommandesEtRestentRecherchables() throws Exception {
+        for (int i = 0; i < 3; i++) {
+            order(newUser(), 7, 20);
+        }
+        mvc.perform(get("/api/products?sort=MEILLEURES_VENTES&size=1")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].id").value(7))
+                .andExpect(jsonPath("$.totalElements").value(org.hamcrest.Matchers.greaterThanOrEqualTo(12)));
+        mvc.perform(get("/api/products?sort=MEILLEURES_VENTES&category=PROTECTION&search=coffre")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.content.length()").value(1));
+    }
+
+    @Test
+    void lesCaracteresDeControleUnicodeSontRefuses() throws Exception {
+        String user = newUser();
+        for (String hidden : new String[] {"\\u0007", "\\u0085", "\\u009b"}) {
+            call(put("/api/users/me"), user, "{\"name\":\"Nom" + hidden + "\"}").andExpect(status().isBadRequest());
+        }
+    }
+
+    @Test
     void deuxCommandesSimultaneesNeVendentPasPlusQueLeStock() throws Exception {
         String first = newUser();
         String second = newUser();
@@ -233,6 +266,7 @@ class SecurityIntegrationTest {
                 .andExpect(header().doesNotExist("Access-Control-Allow-Credentials"))
                 .andExpect(header().string("X-Content-Type-Options", "nosniff"))
                 .andExpect(header().string("X-Frame-Options", "DENY"))
+                .andExpect(header().string("Cross-Origin-Resource-Policy", "same-origin"))
                 .andExpect(header().string("Content-Security-Policy", containsString("default-src 'none'")));
         mvc.perform(get("/actuator/health")).andExpect(status().isOk()).andExpect(jsonPath("$.components").doesNotExist());
         mvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
@@ -245,6 +279,14 @@ class SecurityIntegrationTest {
                 .andExpect(content().string(not(containsString("jackson")))).andExpect(content().string(not(containsString("Exception"))));
         mvc.perform(get("/api/products/abc")).andExpect(status().isBadRequest())
                 .andExpect(content().string(not(containsString("java."))));
+    }
+
+    @Test
+    void lesRequetesRefuseesParLePareFeuGardentLeFormatDErreurCommun() throws Exception {
+        mvc.perform(request(HttpMethod.valueOf("QUERY"), "/api/products")).andExpect(status().isMethodNotAllowed())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
+        mvc.perform(get(URI.create("/api/orders/a%3Bb"))).andExpect(status().isBadRequest())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
     }
 
     // --- Outils
@@ -266,7 +308,7 @@ class SecurityIntegrationTest {
     }
 
     private String register() throws Exception {
-        String email = "test" + System.nanoTime() + "@example.com";
+        String email = "test-" + UUID.randomUUID() + "@example.com";
         send(post("/api/auth/register"), registration(email, TEST_PASSWORD)).andExpect(status().isCreated())
                 .andExpect(jsonPath("$.role").value("USER"));
         return email;
