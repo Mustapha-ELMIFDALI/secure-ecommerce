@@ -1,0 +1,201 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:8482/v3/api-docs (in 14.03s)
+
+     Base URL:         http://127.0.0.1:8482/
+     Specification:    Open API 3.1.0
+     Operations:       21 selected / 21 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+     Cache:                                                    1 stale
+                                                               removed
+
+ ✅  Auth: signed up via POST /api/auth/register and logged in; disable with
+ `auto-signup = false` under `[auth]`
+
+ ✅  Examples (in 6.26s)
+
+     ✅  9 passed  ⏭  12 skipped
+
+ ❌  Coverage (in 113.38s)
+
+     ✅ 17 passed  ❌  4 failed
+
+ ❌  Fuzzing (in 35.62s)
+
+     ✅ 20 passed  ❌  1 failed
+
+ ✅  Stateful (in 5.44s)
+
+     Scenarios:    51
+     API Links:    2 covered / 18 selected / 18 total (18 inferred)
+
+     ✅ 51 passed
+
+=================================== FAILURES ===================================
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: U8HRcq
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"password":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "55ae94ec678c@8d663073.test", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay U8HRcq
+
+_____________________________ PUT /api/auth/login ______________________________
+1. Test Case ID: 1cNw1L
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method PUT returned 401, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[401] Unauthorized:
+
+    `{"detail":"E-mail ou mot de passe incorrect.","status":401,"title":"Unauthorized"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/login
+
+    st replay 1cNw1L
+
+____________________________ PUT /api/auth/register ____________________________
+1. Test Case ID: xkL7Qf
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method PUT returned 401, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[401] Unauthorized:
+
+    `{"detail":"Authentification requise.","status":401,"title":"Unauthorized"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay xkL7Qf
+
+______________________________ PUT /api/users/me _______________________________
+1. Test Case ID: ECBW1N
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - name: Value not matching the '^(?=.*\S)[^\x00-\x1F\x7F-\x9F<>]+$' pattern
+
+[200] OK:
+
+    `{"id":4,"name":"×􆕜","email":"55ae94ec678c@8d663073.test","role":"USER","createdAt":"2026-12-26T19:55:00.611925Z"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "\u00d7\udbd9\udd5c\u009b"}' http://127.0.0.1:8482/api/users/me
+
+    st replay ECBW1N
+
+__________________________ PUT /api/users/me/password __________________________
+1. Test Case ID: s3Nld2
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"newPassword":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"currentPassword": "[Filtered]", "newPassword": "[Filtered]"}' http://127.0.0.1:8482/api/users/me/password
+
+    st replay s3Nld2
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 10 operations returned only 401/403 responses
+
+401 Unauthorized (10 operations):
+  - DELETE /api/cart/items/{id}
+  - DELETE /api/products/{id}
+  - GET /api/admin/orders
+  - GET /api/admin/users
+  - PATCH /api/admin/orders/{id}/status
+  - POST /api/auth/login
+  - POST /api/products
+  - PUT /api/cart/items/{id}
+  - PUT /api/products/{id}
+  - PUT /api/users/me/password
+403 Forbidden (6 operations):
+  - DELETE /api/products/{id}
+  - GET /api/admin/orders
+  - GET /api/admin/users
+  - PATCH /api/admin/orders/{id}/status
+  - POST /api/products
+  - PUT /api/products/{id}
+
+💡 POST /api/auth/register and POST /api/auth/login look like a sign-up and login flow. Register an account, then add to schemathesis.toml:
+
+    [auth.dynamic.openapi.bearer]
+    path = "/api/auth/login"
+    payload = { email = "${LOGIN_EMAIL}", password = "${LOGIN_PASSWORD}" }
+    extract_selector = "/accessToken"
+
+Missing test data: 2 operations repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+  - DELETE /api/cart/items/{id}
+  - PUT /api/cart/items/{id}
+
+💡 Raise `phases.stateful.max-steps` or run longer so stateful testing reaches these operations
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 21/21
+  Tested: 21
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ✅ Stateful
+
+Failures:
+  ❌ ST202 Schema-valid request rejected: 2
+  ❌ ST201 Schema-violating request accepted: 1
+  ❌ ST204 Wrong response to undeclared method: 2
+
+For more information, run `st explain <code>` for ST201, ST202, ST204.
+
+Warnings:
+  ⚠️ Authentication failed: 10 operations returned only 401/403 responses
+  ⚠️ Missing test data: 2 operations repeatedly returned 404 responses
+
+  Re-authenticated 9 times
+  ⚠️ Authentication stopped working mid-run - credentials likely invalidated
+
+Test cases:
+  1523 generated, 5 found 5 unique failures
+
+Seed: 2026
+
+====================== 5 failures, 2 warnings in 167.53s =======================

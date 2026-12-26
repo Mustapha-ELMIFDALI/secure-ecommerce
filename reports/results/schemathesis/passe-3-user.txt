@@ -1,0 +1,140 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:8482/v3/api-docs (in 1.58s)
+
+     Base URL:         http://127.0.0.1:8482/
+     Specification:    Open API 3.1.0
+     Operations:       19 selected / 21 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+     Cache:                                                    1 stale
+                                                               removed
+
+ ✅  Examples (in 0.73s)
+
+     ✅  8 passed  ⏭  11 skipped
+
+ ❌  Coverage (in 10.45s)
+
+     ✅ 18 passed  ❌  1 failed
+
+ ❌  Fuzzing (in 8.54s)
+
+     ✅ 16 passed  ❌  3 failed
+
+ ❌  Stateful (in 5.65s)
+
+     Scenarios:    93
+     API Links:    4 covered / 18 selected / 18 total (18 inferred)
+
+     ✅ 92 passed  ❌ 1 failed
+
+=================================== FAILURES ===================================
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: TzDZIs
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"password":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay TzDZIs
+
+_____________________________ POST /api/cart/items _____________________________
+1. Test Case ID: rbzFI1
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"productId": 1, "quantity": 1.0}' http://127.0.0.1:8482/api/cart/items
+
+    st replay rbzFI1
+
+___________________________ PUT /api/cart/items/{id} ___________________________
+1. Test Case ID: oaUz3O
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"quantity": 1.0}' http://127.0.0.1:8482/api/cart/items/1
+
+    st replay oaUz3O
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 7 operations returned only 401/403 responses
+
+401 Unauthorized (1 operation):
+  - POST /api/auth/login
+403 Forbidden (6 operations):
+  - DELETE /api/products/{id}
+  - GET /api/admin/orders
+  - GET /api/admin/users
+  - PATCH /api/admin/orders/{id}/status
+  - POST /api/products
+  - PUT /api/products/{id}
+
+💡 Ensure valid authentication credentials are set via `--auth` or `-H`
+
+Missing test data: 2 operations repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+  - DELETE /api/cart/items/{id}
+  - PUT /api/cart/items/{id}
+
+💡 Check the operations that create this data - their responses do not yield usable identifiers
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 19/21
+  Tested: 19
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST202 Schema-valid request rejected: 3
+
+For more information, run `st explain ST202`.
+
+Warnings:
+  ⚠️ Authentication failed: 7 operations returned only 401/403 responses
+  ⚠️ Missing test data: 2 operations repeatedly returned 404 responses
+
+Test cases:
+  1570 generated, 3 found 3 unique failures
+
+Seed: 2026
+
+======================= 3 failures, 2 warnings in 25.64s =======================

@@ -1,0 +1,625 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:8482/v3/api-docs (in 0.64s)
+
+     Base URL:         http://127.0.0.1:8482/
+     Specification:    Open API 3.1.0
+     Operations:       21 selected / 21 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+     Cache:                                                    1 stale
+                                                               removed
+
+ ✅  Auth: signed up via POST /api/auth/register and logged in; disable with
+ `auto-signup = false` under `[auth]`
+
+ ✅  Examples (in 0.78s)
+
+     ✅  9 passed  ⏭  12 skipped
+
+ ❌  Coverage (in 5.61s)
+
+     ✅  1 passed  ❌ 20 failed
+
+ ❌  Fuzzing (in 20.97s)
+
+     ✅ 15 passed  ❌  6 failed
+
+ ❌  Stateful (in 3.44s)
+
+     Scenarios:    68
+     API Links:    4 covered / 18 selected / 18 total (18 inferred)
+
+     ✅ 65 passed  ❌ 3 failed
+
+=================================== FAILURES ===================================
+_________________________ DELETE /api/cart/items/{id} __________________________
+1. Test Case ID: 7pBI0K
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"detail":"Une erreur interne est survenue.","status":500,"title":"Internal Server Error","incident":"a8a7cdcd-b9e6-4d25-bf1c-839488ddbcf2"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://127.0.0.1:8482/api/cart/items/10
+
+    st replay 7pBI0K
+
+_______________________________ GET /api/orders ________________________________
+1. Test Case ID: fB6wnT
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"detail":"Une erreur interne est survenue.","status":500,"title":"Internal Server Error","incident":"7361934c-5413-4707-a6fc-3f71833612da"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://127.0.0.1:8482/api/orders
+
+    st replay fB6wnT
+
+______________________________ GET /api/products _______________________________
+1. Test Case ID: cIPLbw
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"detail":"Une erreur interne est survenue.","status":500,"title":"Internal Server Error","incident":"8c2b6a8b-fa08-4e9c-be70-571fa41fd109"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Content-Type: multipart/form-data' 'http://127.0.0.1:8482/api/products?search=&category=AUTHENTIFICATION&sort=NOUVEAUTES&page=0&size=12'
+
+    st replay cIPLbw
+
+2. Test Case ID: hsXdiD
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 400
+
+[500] Internal Server Error:
+
+    `{"detail":"Une erreur interne est survenue.","status":500,"title":"Internal Server Error","incident":"335becaa-0146-4bda-a180-5a9b21aa7720"}`
+
+Reproduce with:
+
+    curl -X GET 'http://127.0.0.1:8482/api/products?=false'
+
+    st replay hsXdiD
+
+3. Test Case ID: Vtz8sT
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/ProductResponse/properties/imageUrl:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"content":[{"id":29,"name":"Lecteur d'empreinte USB","description":"Pochette blindée qui coupe les communications sans fil de l'appareil rangé à l'intérieur.","category":"PROTECTION","price":4.55,"stock":29217,"imageUrl":null},{"id":28,"name":"ÔÂøÑð򍕽d","description":"ò띧ÔVĻÊğÓú󑄫TS","category":"PROTECTION","price":301.84,"stock":65536,"imageUrl":"/images/2kkye27ds.png"},{"id":27,"name":"Câble antivol pour portable","description":"ç򥲜¿Ð","category":"CONFIDENTIALITE","price":41943.04,"stock":15152,"imageUrl":"/ // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET http://127.0.0.1:8482/api/products
+
+    st replay Vtz8sT
+
+____________________________ GET /api/products/{id} ____________________________
+1. Test Case ID: YcTC1t
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"detail":"Une erreur interne est survenue.","status":500,"title":"Internal Server Error","incident":"2a5fd499-36c5-4b7b-aa48-133cf8077236"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Content-Type: multipart/form-data' http://127.0.0.1:8482/api/products/2
+
+    st replay YcTC1t
+
+2. Test Case ID: oNDCy5
+
+- ST108 Response violates schema
+
+    null is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/imageUrl:
+
+        {
+            "type": "string"
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"id":26,"name":"000","description":"Lecteur compact pour ouvrir une session Windows sans saisir de mot de passe.","category":"PROTECTION","price":1361.16,"stock":12,"imageUrl":null}`
+
+Reproduce with:
+
+    curl -X GET http://127.0.0.1:8482/api/products/26
+
+    st replay oNDCy5
+
+______________________________ GET /api/users/me _______________________________
+1. Test Case ID: 9UqBLw
+
+- ST102 Server error on undeclared request Content-Type
+
+    `Content-Type: multipart/form-data` without a boundary returned 500, expected 400 Bad Request or 415 Unsupported Media Type
+
+    Reject a malformed `Content-Type` before parsing the request body
+
+[500] Internal Server Error:
+
+    `{"detail":"Une erreur interne est survenue.","status":500,"title":"Internal Server Error","incident":"f69398fd-5fe5-4f79-b164-78e51b836e8d"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data' http://127.0.0.1:8482/api/users/me
+
+    st replay 9UqBLw
+
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: RDO7pD
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"password":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "7780104c1f42@5b65a880.test", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay RDO7pD
+
+_____________________________ POST /api/cart/items _____________________________
+1. Test Case ID: rK3ndU
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"productId": 1, "quantity": 1.0}' http://127.0.0.1:8482/api/cart/items
+
+    st replay rK3ndU
+
+___________________________ PUT /api/cart/items/{id} ___________________________
+1. Test Case ID: 3ajjZ1
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"quantity": 1.0}' http://127.0.0.1:8482/api/cart/items/1
+
+    st replay 3ajjZ1
+
+__________________________ PUT /api/users/me/password __________________________
+1. Test Case ID: 1LxmlU
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"newPassword":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"currentPassword": "[Filtered]", "newPassword": "[Filtered]"}' http://127.0.0.1:8482/api/users/me/password
+
+    st replay 1LxmlU
+
+___________________________ QUERY /api/admin/orders ____________________________
+1. Test Case ID: Vllyfk
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:53.888Z","status":400,"error":"Bad Request","path":"/api/admin/orders"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' 'http://127.0.0.1:8482/api/admin/orders?page=0&size=20'
+
+    st replay Vllyfk
+
+_____________________ QUERY /api/admin/orders/{id}/status ______________________
+1. Test Case ID: YVKH2w
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:55.600Z","status":400,"error":"Bad Request","path":"/api/admin/orders/10/status"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"status": "LIVREE"}' http://127.0.0.1:8482/api/admin/orders/10/status
+
+    st replay YVKH2w
+
+____________________________ QUERY /api/admin/users ____________________________
+1. Test Case ID: LRpEez
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:54.058Z","status":400,"error":"Bad Request","path":"/api/admin/users"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' 'http://127.0.0.1:8482/api/admin/users?page=0&size=20'
+
+    st replay LRpEez
+
+____________________________ QUERY /api/auth/login _____________________________
+1. Test Case ID: W6jn6o
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:50.731Z","status":400,"error":"Bad Request","path":"/api/auth/login"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/login
+
+    st replay W6jn6o
+
+____________________________ QUERY /api/auth/logout ____________________________
+1. Test Case ID: 0dDy6F
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:50.822Z","status":400,"error":"Bad Request","path":"/api/auth/logout"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://127.0.0.1:8482/api/auth/logout
+
+    st replay 0dDy6F
+
+___________________________ QUERY /api/auth/register ___________________________
+1. Test Case ID: LGOEoW
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:50.993Z","status":400,"error":"Bad Request","path":"/api/auth/register"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay LGOEoW
+
+_______________________________ QUERY /api/cart ________________________________
+1. Test Case ID: HEMASh
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:54.122Z","status":400,"error":"Bad Request","path":"/api/cart"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://127.0.0.1:8482/api/cart
+
+    st replay HEMASh
+
+____________________________ QUERY /api/cart/items _____________________________
+1. Test Case ID: LYLH1p
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:51.708Z","status":400,"error":"Bad Request","path":"/api/cart/items"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"productId": 1, "quantity": 2}' http://127.0.0.1:8482/api/cart/items
+
+    st replay LYLH1p
+
+__________________________ QUERY /api/cart/items/{id} __________________________
+1. Test Case ID: sYPfbr
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:55.489Z","status":400,"error":"Bad Request","path":"/api/cart/items/7"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"quantity": 3}' http://127.0.0.1:8482/api/cart/items/7
+
+    st replay sYPfbr
+
+______________________________ QUERY /api/orders _______________________________
+1. Test Case ID: vA4Hoy
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:51.937Z","status":400,"error":"Bad Request","path":"/api/orders"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"address": "12 rue des Exemples", "city": "Mohammedia", "recipientName": "Alice Martin"}' http://127.0.0.1:8482/api/orders
+
+    st replay vA4Hoy
+
+____________________________ QUERY /api/orders/{id} ____________________________
+1. Test Case ID: tfsrd8
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:55.541Z","status":400,"error":"Bad Request","path":"/api/orders/7"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' http://127.0.0.1:8482/api/orders/7
+
+    st replay tfsrd8
+
+_____________________________ QUERY /api/products ______________________________
+1. Test Case ID: 8ewRVi
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:53.051Z","status":400,"error":"Bad Request","path":"/api/products"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category": "STOCKAGE", "description": "Cl\u00e9 physique pour la double authentification.", "imageUrl": "/images/cle-usb-c.svg", "name": "Cl\u00e9 de s\u00e9curit\u00e9", "price": 349, "stock": 40}' http://127.0.0.1:8482/api/products
+
+    st replay 8ewRVi
+
+___________________________ QUERY /api/products/{id} ___________________________
+1. Test Case ID: DKf45l
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:55.901Z","status":400,"error":"Bad Request","path":"/api/products/3"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category": "STOCKAGE", "description": "Cl\u00e9 physique pour la double authentification.", "imageUrl": "/images/cle-usb-c.svg", "name": "Cl\u00e9 de s\u00e9curit\u00e9", "price": 349, "stock": 40}' http://127.0.0.1:8482/api/products/3
+
+    st replay DKf45l
+
+_____________________________ QUERY /api/users/me ______________________________
+1. Test Case ID: ZLTvmC
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:53.142Z","status":400,"error":"Bad Request","path":"/api/users/me"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "Alice Martin"}' http://127.0.0.1:8482/api/users/me
+
+    st replay ZLTvmC
+
+_________________________ QUERY /api/users/me/password _________________________
+1. Test Case ID: rtpkzl
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method QUERY returned 400, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[400] Bad Request:
+
+    `{"timestamp":"2026-12-26T19:31:53.527Z","status":400,"error":"Bad Request","path":"/api/users/me/password"}`
+
+Reproduce with:
+
+    curl -X QUERY -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"currentPassword": "[Filtered]", "newPassword": "[Filtered]"}' http://127.0.0.1:8482/api/users/me/password
+
+    st replay rtpkzl
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 5 operations returned only 401/403 responses
+
+403 Forbidden (5 operations):
+  - DELETE /api/products/{id}
+  - GET /api/admin/orders
+  - GET /api/admin/users
+  - POST /api/products
+  - PUT /api/products/{id}
+
+💡 POST /api/auth/register and POST /api/auth/login look like a sign-up and login flow. Register an account, then add to schemathesis.toml:
+
+    [auth.dynamic.openapi.bearer]
+    path = "/api/auth/login"
+    payload = { email = "${LOGIN_EMAIL}", password = "${LOGIN_PASSWORD}" }
+    extract_selector = "/accessToken"
+
+Missing test data: 2 operations repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+  - DELETE /api/cart/items/{id}
+  - PUT /api/cart/items/{id}
+
+💡 Check the operations that create this data - their responses do not yield usable identifiers
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 21/21
+  Tested: 21
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST101 Server error: 1
+  ❌ ST102 Server error on undeclared request Content-Type: 5
+  ❌ ST108 Response violates schema: 2
+  ❌ ST202 Schema-valid request rejected: 4
+  ❌ ST103 Undocumented status code: 1
+  ❌ ST204 Wrong response to undeclared method: 15
+
+For more information, run `st explain <code>` for ST101, ST102, ST103, ST108, ST202, ST204.
+
+Warnings:
+  ⚠️ Authentication failed: 5 operations returned only 401/403 responses
+  ⚠️ Missing test data: 2 operations repeatedly returned 404 responses
+
+  Re-authenticated 17 times
+
+Test cases:
+  1122 generated, 27 found 28 unique failures
+
+Seed: 2026
+
+====================== 28 failures, 2 warnings in 31.66s =======================

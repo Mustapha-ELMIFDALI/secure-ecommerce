@@ -1,0 +1,225 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:8482/v3/api-docs (in 13.62s)
+
+     Base URL:         http://127.0.0.1:8482/
+     Specification:    Open API 3.1.0
+     Operations:       19 selected / 21 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+     Cache:                                                    1 stale
+                                                               removed
+
+ ✅  Examples (in 8.22s)
+
+     ✅  8 passed  ⏭  11 skipped
+
+ ❌  Coverage (in 79.17s)
+
+     ✅ 15 passed  ❌  4 failed
+
+ ❌  Fuzzing (in 57.08s)
+
+     ✅ 14 passed  ❌  5 failed
+
+ ❌  Stateful (in 31.74s)
+
+     Scenarios:    149
+     API Links:    13 covered / 19 selected / 19 total (19 inferred)
+
+     ✅ 146 passed  ❌ 3 failed
+
+=================================== FAILURES ===================================
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: lCDgeb
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"password":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay lCDgeb
+
+_____________________________ POST /api/cart/items _____________________________
+1. Test Case ID: eN7aqe
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"productId": 1, "quantity": 1.0}' http://127.0.0.1:8482/api/cart/items
+
+    st replay eN7aqe
+
+______________________________ POST /api/products ______________________________
+1. Test Case ID: O29P3K
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - description: Value not matching the '^(?=.*\S)[^\x00-\x1F\x7F-\x9F<>]+$' pattern
+
+[201] Created:
+
+    `{"id":15,"name":"Clé de sécurité","description":"×􆕜","category":"STOCKAGE","price":349,"stock":40,"imageUrl":"/images/cle-usb-c.svg"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category": "STOCKAGE", "description": "\u00d7\udbd9\udd5c\u009b", "imageUrl": "/images/cle-usb-c.svg", "name": "Cl\u00e9 de s\u00e9curit\u00e9", "price": 349, "stock": 40}' http://127.0.0.1:8482/api/products
+
+    st replay O29P3K
+
+2. Test Case ID: t6WaGO
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category": "AUTHENTIFICATION", "name": "Cl\u00e9 USB chiffr\u00e9e 64 Go", "price": 853.85, "description": "Cl\u00e9 physique pour la double authentification.", "stock": 54040.0}' http://127.0.0.1:8482/api/products
+
+    st replay t6WaGO
+
+___________________________ PUT /api/cart/items/{id} ___________________________
+1. Test Case ID: ofbnvL
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"quantity": 1.0}' http://127.0.0.1:8482/api/cart/items/1
+
+    st replay ofbnvL
+
+____________________________ PUT /api/products/{id} ____________________________
+1. Test Case ID: SkyZYW
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - description: Value not matching the '^(?=.*\S)[^\x00-\x1F\x7F-\x9F<>]+$' pattern
+
+[200] OK:
+
+    `{"id":13,"name":"Clé de sécurité","description":"×􆕜","category":"STOCKAGE","price":349,"stock":40,"imageUrl":"/images/cle-usb-c.svg"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category": "STOCKAGE", "description": "\u00d7\udbd9\udd5c\u009b", "imageUrl": "/images/cle-usb-c.svg", "name": "Cl\u00e9 de s\u00e9curit\u00e9", "price": 349, "stock": 40}' http://127.0.0.1:8482/api/products/13
+
+    st replay SkyZYW
+
+2. Test Case ID: O75w9w
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"category": "STOCKAGE", "description": "\udbe2\uddf6\uda5d\ude69C000", "stock": 0.0, "price": 0.01, "name": "0000000"}' http://127.0.0.1:8482/api/products/27
+
+    st replay O75w9w
+
+______________________________ PUT /api/users/me _______________________________
+1. Test Case ID: vFNpFe
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - name: Value not matching the '^(?=.*\S)[^\x00-\x1F\x7F-\x9F<>]+$' pattern
+
+[200] OK:
+
+    `{"id":1,"name":"×􆕜","email":"admin@example.com","role":"ADMIN","createdAt":"2026-12-26T19:54:05.471352Z"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "\u00d7\udbd9\udd5c\u009b"}' http://127.0.0.1:8482/api/users/me
+
+    st replay vFNpFe
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned only 401/403 responses
+
+401 Unauthorized (1 operation):
+  - POST /api/auth/login
+
+💡 Ensure valid authentication credentials are set via `--auth` or `-H`
+
+Missing test data: 2 operations repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+  - DELETE /api/cart/items/{id}
+  - PUT /api/cart/items/{id}
+
+💡 Check the operations that create this data - their responses do not yield usable identifiers
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 19/21
+  Tested: 19
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST202 Schema-valid request rejected: 5
+  ❌ ST201 Schema-violating request accepted: 3
+
+For more information, run `st explain <code>` for ST201, ST202.
+
+Warnings:
+  ⚠️ Authentication failed: 1 operation returned only 401/403 responses
+  ⚠️ Missing test data: 2 operations repeatedly returned 404 responses
+
+Test cases:
+  1687 generated, 8 found 8 unique failures
+
+Seed: 2026
+
+====================== 8 failures, 2 warnings in 179.80s =======================

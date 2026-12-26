@@ -1,0 +1,186 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:8482/v3/api-docs (in 1.58s)
+
+     Base URL:         http://127.0.0.1:8482/
+     Specification:    Open API 3.1.0
+     Operations:       21 selected / 21 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+     Cache:                                                    1 stale
+                                                               removed
+
+ ✅  Auth: signed up via POST /api/auth/register and logged in; disable with
+ `auto-signup = false` under `[auth]`
+
+ ✅  Examples (in 0.99s)
+
+     ✅  9 passed  ⏭  12 skipped
+
+ ❌  Coverage (in 25.06s)
+
+     ✅ 19 passed  ❌  2 failed
+
+ ❌  Fuzzing (in 16.77s)
+
+     ✅ 17 passed  ❌  4 failed
+
+ ❌  Stateful (in 3.81s)
+
+     Scenarios:    79
+     API Links:    5 covered / 18 selected / 18 total (18 inferred)
+
+     ✅ 78 passed  ❌ 1 failed
+
+=================================== FAILURES ===================================
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: t0S8wy
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"password":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"email": "4ea20a0960b7@dff189b1.test", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay t0S8wy
+
+_____________________________ POST /api/cart/items _____________________________
+1. Test Case ID: AHme2I
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"productId": 1, "quantity": 1.0}' http://127.0.0.1:8482/api/cart/items
+
+    st replay AHme2I
+
+____________________________ PUT /api/auth/register ____________________________
+1. Test Case ID: 90KUES
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method PUT returned 401, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[401] Unauthorized:
+
+    `{"detail":"Authentification requise.","status":401,"title":"Unauthorized"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay 90KUES
+
+___________________________ PUT /api/cart/items/{id} ___________________________
+1. Test Case ID: imquTq
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"quantity": 1.0}' http://127.0.0.1:8482/api/cart/items/1
+
+    st replay imquTq
+
+__________________________ PUT /api/users/me/password __________________________
+1. Test Case ID: hrXIS3
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"newPassword":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"currentPassword": "[Filtered]", "newPassword": "[Filtered]"}' http://127.0.0.1:8482/api/users/me/password
+
+    st replay hrXIS3
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 6 operations returned only 401/403 responses
+
+403 Forbidden (6 operations):
+  - DELETE /api/products/{id}
+  - GET /api/admin/orders
+  - GET /api/admin/users
+  - PATCH /api/admin/orders/{id}/status
+  - POST /api/products
+  - PUT /api/products/{id}
+
+💡 POST /api/auth/register and POST /api/auth/login look like a sign-up and login flow. Register an account, then add to schemathesis.toml:
+
+    [auth.dynamic.openapi.bearer]
+    path = "/api/auth/login"
+    payload = { email = "${LOGIN_EMAIL}", password = "${LOGIN_PASSWORD}" }
+    extract_selector = "/accessToken"
+
+Missing test data: 2 operations repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+  - DELETE /api/cart/items/{id}
+  - PUT /api/cart/items/{id}
+
+💡 Check the operations that create this data - their responses do not yield usable identifiers
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 21/21
+  Tested: 21
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST202 Schema-valid request rejected: 4
+  ❌ ST204 Wrong response to undeclared method: 1
+
+For more information, run `st explain <code>` for ST202, ST204.
+
+Warnings:
+  ⚠️ Authentication failed: 6 operations returned only 401/403 responses
+  ⚠️ Missing test data: 2 operations repeatedly returned 404 responses
+
+  Re-authenticated 23 times
+
+Test cases:
+  1716 generated, 5 found 5 unique failures
+
+Seed: 2026
+
+======================= 5 failures, 2 warnings in 47.56s =======================

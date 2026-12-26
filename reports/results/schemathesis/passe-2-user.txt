@@ -1,0 +1,165 @@
+Schemathesis v4.36.5
+━━━━━━━━━━━━━━━━━━━━
+
+ ✅  Loaded specification from http://127.0.0.1:8482/v3/api-docs (in 16.06s)
+
+     Base URL:         http://127.0.0.1:8482/
+     Specification:    Open API 3.1.0
+     Operations:       19 selected / 21 total
+
+ ✅  API capabilities:
+
+     Supports NULL byte in headers:                            ✘
+     Accepts backslash and control characters in URL paths:    ✘
+     Cache:                                                    1 stale
+                                                               removed
+
+ ✅  Examples (in 6.51s)
+
+     ✅  8 passed  ⏭  11 skipped
+
+ ❌  Coverage (in 76.55s)
+
+     ✅ 17 passed  ❌  2 failed
+
+ ❌  Fuzzing (in 54.11s)
+
+     ✅ 16 passed  ❌  3 failed
+
+ ❌  Stateful (in 19.75s)
+
+     Scenarios:    77
+     API Links:    4 covered / 18 selected / 18 total (18 inferred)
+
+     ✅ 76 passed  ❌ 1 failed
+
+=================================== FAILURES ===================================
+___________________________ POST /api/auth/register ____________________________
+1. Test Case ID: McsQsi
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Certaines valeurs ne sont pas valides.","status":400,"title":"Bad Request","errors":{"password":"est trop courant ou trop long, choisissez une autre phrase de passe"}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"email": "alice@example.com", "name": "Alice Martin", "password": "[Filtered]"}' http://127.0.0.1:8482/api/auth/register
+
+    st replay McsQsi
+
+_____________________________ POST /api/cart/items _____________________________
+1. Test Case ID: VKqL2x
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"productId": 1, "quantity": 1.0}' http://127.0.0.1:8482/api/cart/items
+
+    st replay VKqL2x
+
+___________________________ PUT /api/cart/items/{id} ___________________________
+1. Test Case ID: 3Up7RF
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"La requête est invalide.","status":400,"title":"Bad Request"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"quantity": 1.0}' http://127.0.0.1:8482/api/cart/items/1
+
+    st replay 3Up7RF
+
+______________________________ PUT /api/users/me _______________________________
+1. Test Case ID: VDr36N
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - name: Value not matching the '^(?=.*\S)[^\x00-\x1F\x7F-\x9F<>]+$' pattern
+
+[200] OK:
+
+    `{"id":2,"name":"×􆕜","email":"alice@example.com","role":"USER","createdAt":"2026-12-26T19:54:06.443340Z"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "\u00d7\udbd9\udd5c\u009b"}' http://127.0.0.1:8482/api/users/me
+
+    st replay VDr36N
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 7 operations returned only 401/403 responses
+
+401 Unauthorized (1 operation):
+  - POST /api/auth/login
+403 Forbidden (6 operations):
+  - DELETE /api/products/{id}
+  - GET /api/admin/orders
+  - GET /api/admin/users
+  - PATCH /api/admin/orders/{id}/status
+  - POST /api/products
+  - PUT /api/products/{id}
+
+💡 Ensure valid authentication credentials are set via `--auth` or `-H`
+
+Missing test data: 2 operations repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+Reachable via links, but stateful testing never reached it:
+  - DELETE /api/cart/items/{id}
+
+💡 Raise `phases.stateful.max-steps` or run longer so stateful testing reaches these operations
+
+Reached via links, but the linked data was not usable:
+  - PUT /api/cart/items/{id}
+
+💡 Check the operations that create this data - their responses do not yield usable identifiers
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 19/21
+  Tested: 19
+
+Test Phases:
+  ✅ Examples
+  ❌ Coverage
+  ❌ Fuzzing
+  ❌ Stateful
+
+Failures:
+  ❌ ST202 Schema-valid request rejected: 3
+  ❌ ST201 Schema-violating request accepted: 1
+
+For more information, run `st explain <code>` for ST201, ST202.
+
+Warnings:
+  ⚠️ Authentication failed: 7 operations returned only 401/403 responses
+  ⚠️ Missing test data: 2 operations repeatedly returned 404 responses
+
+Test cases:
+  1512 generated, 4 found 4 unique failures
+
+Seed: 2026
+
+====================== 4 failures, 2 warnings in 160.36s =======================
