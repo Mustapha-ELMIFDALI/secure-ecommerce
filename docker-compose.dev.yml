@@ -1,0 +1,6 @@
+# Développement : ouvre PostgreSQL sur la machine locale pour lancer le backend depuis l'IDE.
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
+services:
+  db:
+    networks: [data, web]
+    ports: ["127.0.0.1:5433:5432"]

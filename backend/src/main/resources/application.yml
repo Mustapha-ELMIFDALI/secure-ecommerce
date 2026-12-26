@@ -1,0 +1,55 @@
+# Aucune valeur secrète ici : tout ce qui est sensible vient de variables d'environnement.
+spring:
+  application:
+    name: secure-ecommerce
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/secure_ecommerce}
+    username: ${DB_USERNAME:shop}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # le schéma est géré uniquement par Flyway
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true   # rejette "role", "price", etc. ajoutés par un client
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: none         # X-Forwarded-For n'est jamais cru (anti-contournement du rate limiting)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  override-with-generic-response: false
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
+    path: /swagger-ui.html
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: secure-ecommerce
+    audience: secure-ecommerce-api
+    ttl: ${JWT_TTL:30m}
+  rate-limit:
+    window: 15m
+    login-per-account: ${RATE_LIMIT_LOGIN_ACCOUNT:5}
+    login-per-ip: ${RATE_LIMIT_LOGIN_IP:50}
+    register-per-ip: ${RATE_LIMIT_REGISTER_IP:20}
+  demo:
+    enabled: ${DEMO_ACCOUNTS_ENABLED:false}
+    admin-password: ${DEMO_ADMIN_PASSWORD:}
+    alice-password: ${DEMO_ALICE_PASSWORD:}
+    bob-password: ${DEMO_BOB_PASSWORD:}

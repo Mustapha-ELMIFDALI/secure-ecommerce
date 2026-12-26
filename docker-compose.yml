@@ -1,0 +1,64 @@
+# Lancement complet : node scripts/init-env.mjs puis docker compose up --build
+# Les ports ne sont ouverts que sur la machine locale (127.0.0.1).
+name: secure-ecommerce
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: secure_ecommerce
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Lancez d'abord node scripts/init-env.mjs}
+    volumes: [db-data:/var/lib/postgresql/data]
+    networks: [data]        # aucun port publié : la base n'est joignable que par le backend
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U shop -d secure_ecommerce]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/secure_ecommerce
+      DB_USERNAME: shop
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Lancez d'abord node scripts/init-env.mjs}
+      JWT_TTL: ${JWT_TTL:-30m}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
+      DEMO_ACCOUNTS_ENABLED: ${DEMO_ACCOUNTS_ENABLED:-false}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      DEMO_ALICE_PASSWORD: ${DEMO_ALICE_PASSWORD:-}
+      DEMO_BOB_PASSWORD: ${DEMO_BOB_PASSWORD:-}
+      RATE_LIMIT_LOGIN_IP: ${RATE_LIMIT_LOGIN_IP:-50}
+      RATE_LIMIT_REGISTER_IP: ${RATE_LIMIT_REGISTER_IP:-20}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [data, web]
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  frontend:
+    build:
+      context: ./frontend
+      args: {VITE_API_URL: "http://localhost:8080"}
+    environment:
+      API_ORIGIN: http://localhost:8080
+      NGINX_ENVSUBST_FILTER: API_ORIGIN
+    depends_on:
+      backend: {condition: service_healthy}
+    networks: [web]
+    ports: ["127.0.0.1:5173:8080"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  data: {internal: true}
+  web: {}
+
+volumes:
+  db-data: {}
