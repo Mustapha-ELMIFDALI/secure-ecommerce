@@ -4,6 +4,7 @@ import { api } from '../api.js'
 import { ErrorState, Field, Loading, Notice, Pager, Status } from '../components/ui.jsx'
 import { CATEGORIES, formatDate, formatPrice, NEXT_STATUSES, STATUSES } from '../format.js'
 import { useAction, useApi, useTitle } from '../hooks.js'
+import { useShop } from '../shop.jsx'
 
 const TABS = { produits: ['Produits', Products], commandes: ['Commandes', Orders], utilisateurs: ['Utilisateurs', Users] }
 
@@ -13,15 +14,15 @@ export default function Admin() {
   const current = params.get('vue') in TABS ? params.get('vue') : 'produits'
   const View = TABS[current][1]
   return (
-    <div className="wrap page">
-      <h1>Administration</h1>
+    <>
+      <header className="page-head"><h1>Administration</h1></header>
       <nav className="tabs" aria-label="Sections d'administration">
         {Object.entries(TABS).map(([key, [label]]) => (
           <button key={key} type="button" aria-current={key === current ? 'page' : undefined} onClick={() => setParams({ vue: key })}>{label}</button>
         ))}
       </nav>
       <View />
-    </div>
+    </>
   )
 }
 
@@ -31,6 +32,7 @@ function Products() {
   const [editing, setEditing] = useState(null)
   const [message, setMessage] = useState('')
   const dialog = useRef(null)
+  const { catalogue } = useShop()
 
   const open = (product) => { save.reset(); setEditing(product); setMessage(''); dialog.current.showModal() }
   const save = useSave(async (form) => {
@@ -43,17 +45,19 @@ function Products() {
     dialog.current.close()
     setMessage(editing?.id ? `« ${body.name} » modifié.` : `« ${body.name} » ajouté au catalogue.`)
     reload()
+    catalogue.reload()
   })
   const remove = useAction(async (product) => {
     if (!window.confirm(`Supprimer « ${product.name} » du catalogue ? Cette action est définitive.`)) return
     await api(`/api/products/${product.id}`, { method: 'DELETE' })
     setMessage(`« ${product.name} » supprimé.`)
     reload()
+    catalogue.reload()
   })
   const errors = save.error?.errors ?? {}
 
   return (
-    <section>
+    <section className="box">
       <div className="section-head"><h2>Catalogue</h2><button type="button" className="button" onClick={() => open({})}>Ajouter un produit</button></div>
       {message && <Notice>{message}</Notice>}
       {remove.error && <Notice kind="error">{remove.error.message}</Notice>}
@@ -66,7 +70,7 @@ function Products() {
             <tbody>
               {data.content.map((p) => (
                 <tr key={p.id}>
-                  <td>{p.name}</td><td>{CATEGORIES[p.category]}</td><td className="num">{formatPrice(p.price)}</td><td className="num">{p.stock}</td>
+                  <td><span className="cell-product">{p.imageUrl && <img src={p.imageUrl} alt="" width="40" height="40" loading="lazy" />}{p.name}</span></td><td>{CATEGORIES[p.category]}</td><td className="num">{formatPrice(p.price)}</td><td className="num">{p.stock}</td>
                   <td className="actions">
                     <button type="button" className="link" aria-label={`Modifier ${p.name}`} onClick={() => open(p)}>Modifier</button>
                     <button type="button" className="link link-danger" aria-label={`Supprimer ${p.name}`} disabled={remove.pending} onClick={() => remove.run(p)}>Supprimer</button>
@@ -78,7 +82,7 @@ function Products() {
         </div>
       )}
       {data && <Pager page={data.page} totalPages={data.totalPages} onChange={setPage} />}
-      <dialog ref={dialog} aria-labelledby="titre-produit" onClose={() => setEditing(null)}>
+      <dialog ref={dialog} className="modal" aria-labelledby="titre-produit" onClose={() => setEditing(null)}>
         {editing && (
           <form onSubmit={(e) => { e.preventDefault(); save.run(new FormData(e.currentTarget)) }}>
             <h2 id="titre-produit">{editing.id ? 'Modifier le produit' : 'Ajouter un produit'}</h2>
@@ -91,7 +95,7 @@ function Products() {
               <Field label="Prix (MAD)" name="price" type="number" step="0.01" min="0.01" max="99999.99" defaultValue={editing.price} error={errors.price} required />
               <Field label="Stock" name="stock" type="number" min="0" max="100000" defaultValue={editing.stock ?? 0} error={errors.stock} required />
             </div>
-            <Field label="Image" name="imageUrl" defaultValue={editing.imageUrl ?? ''} error={errors.imageUrl} hint="Facultatif. Image locale, par exemple /images/coffre.svg." maxLength={200} />
+            <Field label="Image" name="imageUrl" defaultValue={editing.imageUrl ?? ''} error={errors.imageUrl} hint="Facultatif. Image locale, par exemple /images/coffre.webp." maxLength={200} />
             {save.error && <Notice kind="error">{save.error.message}</Notice>}
             <div className="dialog-actions">
               <button type="button" className="button button-quiet" onClick={() => dialog.current.close()}>Annuler</button>
@@ -119,7 +123,7 @@ function Orders() {
     reload()
   })
   return (
-    <section>
+    <section className="box">
       <h2>Commandes</h2>
       {change.error && <Notice kind="error">{change.error.message}</Notice>}
       {loading && <Loading />}
@@ -154,7 +158,7 @@ function Users() {
   const [page, setPage] = useState(0)
   const { data, error, loading, reload } = useApi(`/api/admin/users?page=${page}`)
   return (
-    <section>
+    <section className="box">
       <h2>Utilisateurs</h2>
       {loading && <Loading />}
       {error && <ErrorState error={error} onRetry={reload} />}

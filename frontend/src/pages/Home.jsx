@@ -1,49 +1,88 @@
 import { Link } from 'react-router'
-import { ErrorState, Loading, ProductCard } from '../components/ui.jsx'
-import { CATEGORIES } from '../format.js'
+import { CardSkeletons, ErrorState, ProductGrid, SectionHead } from '../components/ui.jsx'
+import { WeeklyOffer } from '../components/WeeklyOffer.jsx'
 import { useApi, useTitle } from '../hooks.js'
+import { recommend } from '../offers.js'
+import { useShop } from '../shop.jsx'
 
-const BOARD = [
-  ['cle-usb-c', 'authentification'], ['coffre', 'protection'], ['cache-webcam', 'confidentialite'],
-  ['ssd-chiffre', 'stockage'], ['cle-nfc', 'authentification'], ['cable-antivol', 'protection'],
+const SHORTCUTS = [
+  ['authentification', 'cle-usb-c', 'Authentification'],
+  ['confidentialite', 'cache-webcam', 'Confidentialité'],
+  ['stockage', 'cle-chiffree', 'Stockage sécurisé'],
+  ['protection', 'coffre', 'Protection physique'],
 ]
+
+function Banner({ family, title, text, action }) {
+  return (
+    <Link className={`banner banner-${family}`} to={`/categories/${family}`}>
+      <img src={`/images/famille-${family}.webp`} alt="" width="1280" height="853" loading="lazy" />
+      <span className="banner-text"><strong>{title}</strong><span>{text}</span><span className="banner-action">{action}</span></span>
+    </Link>
+  )
+}
+
+function Shelf({ title, lead, to, state }) {
+  return (
+    <section className="section">
+      <SectionHead title={title} lead={lead} to={to} />
+      {state.loading && <CardSkeletons />}
+      {state.error && <ErrorState error={state.error} onRetry={state.reload} />}
+      {state.data && <ProductGrid products={state.data.content.slice(0, 4)} />}
+    </section>
+  )
+}
 
 export default function Home() {
   useTitle('')
-  const { data, error, loading, reload } = useApi('/api/products?size=4')
+  const { catalogue, products, favorites, seen } = useShop()
+  const best = useApi('/api/products?sort=MEILLEURES_VENTES&size=4')
+  const known = favorites.length + seen.length > 0
+  const latest = products.slice(0, 4).map((p) => p.id)
+  const suggested = recommend(products, { favorites, seen, exclude: known ? [] : latest })
+
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-row">
-          <div>
-            <h1>Protégez vos comptes, votre écran et vos papiers.</h1>
-            <p className="lead">Clés de sécurité, caches webcam, disques chiffrés et coffres : du matériel simple à utiliser, choisi pour un usage quotidien.</p>
-            <Link className="button" to="/produits">Voir le catalogue</Link>
-          </div>
-          <ul className="board" aria-hidden="true">
-            {BOARD.map(([image, category]) => (
-              <li key={image} className={`panel panel-${category}`}><img src={`/images/${image}.svg`} alt="" width="240" height="240" /></li>
-            ))}
-          </ul>
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/hero-mobile.webp" width="900" height="1350" />
+          <img src="/images/hero-accueil.webp" alt="" width="1536" height="1024" fetchPriority="high" />
+        </picture>
+        <div className="hero-text">
+          <h1>Votre sécurité numérique commence ici.</h1>
+          <p>Clés de sécurité, caches webcam, disques chiffrés et coffres, simples à utiliser au quotidien.</p>
+          <Link className="button" to="/produits">Découvrir les produits</Link>
         </div>
-        <svg className="key-edge" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 40V0h1200v40h-60l-30-24h-70l-24 16h-90l-30-26h-60l-34 30h-80l-26-18h-90l-30 22h-70l-34-28h-80l-24 14h-90l-30-20h-60l-30 30h-70l-26-16H0z" />
-        </svg>
       </section>
-      <section className="wrap section">
-        <div className="section-head"><h2>Derniers arrivages</h2><Link to="/produits">Tout le catalogue</Link></div>
-        {loading && <Loading label="Chargement des produits" />}
-        {error && <ErrorState error={error} onRetry={reload} />}
-        {data && <ul className="grid">{data.content.map((p) => <ProductCard key={p.id} product={p} />)}</ul>}
-      </section>
-      <section className="wrap section">
-        <h2>Chercher par usage</h2>
-        <ul className="families">
-          {Object.entries(CATEGORIES).map(([key, label]) => (
-            <li key={key}><Link className={`panel-${key.toLowerCase()}`} to={`/produits?categorie=${key}`}>{label}</Link></li>
-          ))}
-        </ul>
-      </section>
+
+      <ul className="shortcuts" aria-label="Familles de produits">
+        {SHORTCUTS.map(([family, image, label]) => (
+          <li key={family}><Link className={`tile-${family}`} to={`/categories/${family}`}><span>{label}</span><img src={`/images/${image}.webp`} alt="" width="720" height="720" /></Link></li>
+        ))}
+      </ul>
+
+      <div className="banners">
+        <Banner family="confidentialite" title="Travaillez dehors sans être lu." text="Filtres d'écran, caches webcam et pochettes anti-ondes." action="Voir la confidentialité" />
+        <Banner family="stockage" title="Vos fichiers, sous code." text="SSD et clés chiffrés." action="Voir le stockage" />
+      </div>
+
+      <WeeklyOffer />
+
+      <Shelf title="Meilleures ventes" lead="Les produits les plus commandés dans la boutique." to="/meilleures-ventes" state={best} />
+
+      <div className="banners banners-even">
+        <Banner family="authentification" title="Un contact, et c'est vous." text="Clés de sécurité USB et NFC." action="Voir l'authentification" />
+        <Banner family="protection" title="Ce qui a de la valeur reste en place." text="Câbles antivol, coffres et destructeurs." action="Voir la protection" />
+      </div>
+
+      <Shelf title="Nouveaux produits" lead="Les derniers arrivés au catalogue." to="/nouveautes" state={catalogue} />
+
+      {suggested.length > 0 && (
+        <section className="section">
+          <SectionHead title="Recommandés pour vous" to="/produits"
+            lead={known ? 'D\'après vos favoris et les produits consultés sur cet appareil.' : 'Des produits accessibles pour débuter. La sélection suivra vos favoris.'} />
+          <ProductGrid products={suggested} />
+        </section>
+      )}
     </>
   )
 }

@@ -1,54 +1,76 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router'
-import { useSession } from '../session.jsx'
+import { useEffect } from 'react'
+import { CircleAlert, CircleCheck, Heart, House, LayoutGrid, ShoppingCart, User, X } from 'lucide-react'
+import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
+import { useShop } from '../shop.jsx'
+import CartPanel from './CartPanel.jsx'
+import Footer, { TrustBanner } from './Footer.jsx'
+import Header from './Header.jsx'
+import Sidebar from './Sidebar.jsx'
+import { Drawer } from './ui.jsx'
 
-function Logo() {
+// Pages où le volet du panier répéterait le contenu ou gênerait la saisie.
+const WITHOUT_PANEL = /^\/(panier|commande|connexion|inscription|admin)(\/|$)/
+
+function Toast() {
+  const { toast, closeToast } = useShop()
+  const Icon = toast?.kind === 'error' ? CircleAlert : CircleCheck
   return (
-    <Link to="/" className="logo">
-      <svg viewBox="0 0 44 24" width="44" height="24" aria-hidden="true">
-        <circle cx="10" cy="12" r="7.5" fill="none" stroke="currentColor" strokeWidth="5" />
-        <path d="M18 12h24M32 12v8M40 12v6" fill="none" stroke="currentColor" strokeWidth="5" />
-      </svg>
-      Secure E-Commerce
-    </Link>
+    <div className="toast-zone" role="status" aria-live="polite">
+      {toast && (
+        <div className={`toast toast-${toast.kind}`} key={toast.text}>
+          <Icon aria-hidden="true" /><p>{toast.text}</p>
+          <button type="button" className="icon-button" aria-label="Fermer le message" onClick={closeToast}><X aria-hidden="true" /></button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function BottomNav() {
+  const { cartCount, favorites, setDrawer } = useShop()
+  return (
+    <nav className="bottom-nav" aria-label="Navigation mobile">
+      <NavLink to="/" end><House aria-hidden="true" />Accueil</NavLink>
+      <NavLink to="/categories"><LayoutGrid aria-hidden="true" />Catégories</NavLink>
+      <button type="button" onClick={() => setDrawer('panier')} aria-label={`Panier, ${cartCount} article${cartCount > 1 ? 's' : ''}`}>
+        <ShoppingCart aria-hidden="true" />{cartCount > 0 && <span className="count" aria-hidden="true">{cartCount}</span>}Panier
+      </button>
+      <NavLink to="/favoris"><Heart aria-hidden="true" />{favorites.length > 0 && <span className="count" aria-hidden="true">{favorites.length}</span>}Favoris</NavLink>
+      <NavLink to="/compte"><User aria-hidden="true" />Compte</NavLink>
+    </nav>
   )
 }
 
 export default function Layout() {
-  const { user, isAdmin, cartCount, logout } = useSession()
-  const navigate = useNavigate()
-  const leave = async () => { await logout(); navigate('/') }
+  const { wide, cartVisible, setCartVisible, drawer, setDrawer } = useShop()
+  const { pathname, hash } = useLocation()
+  const navigation = useNavigationType()
+  const panelAllowed = !WITHOUT_PANEL.test(pathname)
+  const showPanel = wide && panelAllowed && cartVisible
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+    else if (navigation !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, hash, navigation])
 
   return (
     <>
       <a className="skip" href="#contenu">Aller au contenu</a>
-      <header className="site-header">
-        <div className="wrap site-header-row">
-          <Logo />
-          <nav aria-label="Navigation principale">
-            <NavLink to="/produits">Catalogue</NavLink>
-            <NavLink to="/panier">Panier{cartCount > 0 && <span className="count" aria-label={`${cartCount} articles`}>{cartCount}</span>}</NavLink>
-            {isAdmin && <NavLink to="/admin">Administration</NavLink>}
-            {user ? (
-              <>
-                <NavLink to="/compte">Mon compte</NavLink>
-                <button type="button" className="link" onClick={leave}>Se déconnecter</button>
-              </>
-            ) : (
-              <>
-                <NavLink to="/connexion">Se connecter</NavLink>
-                <NavLink to="/inscription">Créer un compte</NavLink>
-              </>
-            )}
-          </nav>
-        </div>
-      </header>
-      <main id="contenu"><Outlet /></main>
-      <footer className="site-footer">
-        <div className="wrap">
-          <p>Boutique fictive : aucun paiement réel, aucune livraison.</p>
-          <p>Projet de module Sécurité des applications, ENSET Mohammedia.</p>
-        </div>
-      </footer>
+      <Header panelAllowed={panelAllowed} />
+      <div className={`shell ${showPanel ? 'with-cart' : ''}`}>
+        <aside className="shell-side" aria-label="Menu"><Sidebar /></aside>
+        <main id="contenu" tabIndex={-1}><Outlet /></main>
+        {showPanel && <aside className="shell-cart" aria-label="Panier"><CartPanel onClose={() => setCartVisible(false)} /></aside>}
+      </div>
+      {pathname === '/' && <div className="full-width"><TrustBanner /></div>}
+      <Footer />
+      <BottomNav />
+      <Drawer open={drawer === 'menu'} onClose={() => setDrawer(null)} side="left" label="Menu">
+        <button type="button" className="icon-button drawer-close" aria-label="Fermer le menu" onClick={() => setDrawer(null)}><X aria-hidden="true" /></button>
+        <Sidebar />
+      </Drawer>
+      <Drawer open={drawer === 'panier'} onClose={() => setDrawer(null)} side="right" label="Panier"><CartPanel onClose={() => setDrawer(null)} /></Drawer>
+      <Toast />
     </>
   )
 }

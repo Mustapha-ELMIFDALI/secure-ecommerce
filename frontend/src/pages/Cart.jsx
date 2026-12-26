@@ -1,57 +1,42 @@
 import { Link } from 'react-router'
-import { api } from '../api.js'
-import { Empty, ErrorState, Loading, Notice } from '../components/ui.jsx'
-import { formatPrice } from '../format.js'
-import { useAction, useApi, useTitle } from '../hooks.js'
+import { CartLines, CartTotals, Promises } from '../components/CartPanel.jsx'
+import { Empty, ErrorState, Loading, ProductGrid, SectionHead } from '../components/ui.jsx'
+import { useTitle } from '../hooks.js'
+import { complements } from '../offers.js'
 import { useSession } from '../session.jsx'
+import { useShop } from '../shop.jsx'
 
 export default function Cart() {
   useTitle('Panier')
-  const { data: cart, error, loading, reload } = useApi('/api/cart')
-  const { refreshCart } = useSession()
-  const change = useAction(async (id, quantity) => {
-    if (quantity === 0) await api(`/api/cart/items/${id}`, { method: 'DELETE' })
-    else await api(`/api/cart/items/${id}`, { method: 'PUT', body: { quantity } })
-    reload()
-    await refreshCart()
-  })
-
+  const { user } = useSession()
+  const { cart, cartLoading, cartError, reloadCart, products } = useShop()
+  const suggestions = complements(products, cart?.items.map((i) => i.productId) ?? [], 4)
   return (
-    <div className="wrap page">
-      <h1>Votre panier</h1>
-      {loading && <Loading label="Chargement du panier" />}
-      {error && <ErrorState error={error} onRetry={reload} />}
-      {change.error && <Notice kind="error">{change.error.message}</Notice>}
-      {cart && cart.items.length === 0 && (
-        <Empty title="Votre panier est vide"><Link className="button" to="/produits">Voir le catalogue</Link></Empty>
+    <>
+      <header className="page-head"><h1>Votre panier</h1></header>
+      {cartLoading && <Loading label="Chargement du panier" />}
+      {cartError && <ErrorState error={cartError} onRetry={reloadCart} />}
+      {(!user || cart?.items.length === 0) && (
+        <div className="box">
+          <Empty title="Votre panier est vide" image="/images/panier-vide.webp">
+            <p className="muted">{user ? 'Parcourez les produits et ajoutez ceux qui vous servent.' : 'Connectez-vous pour retrouver ou remplir votre panier.'}</p>
+            <div className="button-row"><Link className="button" to="/produits">Découvrir les produits</Link>{!user && <Link className="button button-quiet" to="/connexion" state={{ from: '/panier' }}>Se connecter</Link>}</div>
+          </Empty>
+        </div>
       )}
-      {cart && cart.items.length > 0 && (
-        <div className="cart">
-          <ul className="lines">
-            {cart.items.map((item) => (
-              <li key={item.id}>
-                {item.imageUrl && <img src={item.imageUrl} alt="" width="72" height="72" />}
-                <div className="line-name">
-                  <Link to={`/produits/${item.productId}`}>{item.productName}</Link>
-                  <span className="muted">{formatPrice(item.unitPrice)} l'unité</span>
-                </div>
-                <div className="stepper" role="group" aria-label={`Quantité de ${item.productName}`}>
-                  <button type="button" aria-label="Retirer un exemplaire" disabled={change.pending || item.quantity === 1} onClick={() => change.run(item.id, item.quantity - 1)}>−</button>
-                  <span aria-live="polite">{item.quantity}</span>
-                  <button type="button" aria-label="Ajouter un exemplaire" disabled={change.pending || item.quantity >= Math.min(20, item.availableStock)} onClick={() => change.run(item.id, item.quantity + 1)}>+</button>
-                </div>
-                <strong className="line-total">{formatPrice(item.lineTotal)}</strong>
-                <button type="button" className="link" disabled={change.pending} aria-label={`Supprimer ${item.productName}`} onClick={() => change.run(item.id, 0)}>Supprimer</button>
-              </li>
-            ))}
-          </ul>
-          <aside className="summary">
-            <p className="summary-total"><span>Total indicatif</span><strong>{formatPrice(cart.total)}</strong></p>
-            <p className="muted">Le prix et le stock sont vérifiés à nouveau au moment de la commande.</p>
-            <Link className="button" to="/commande">Passer la commande</Link>
+      {cart?.items.length > 0 && (
+        <div className="split">
+          <section className="box cart-lines" aria-label="Articles"><CartLines cart={cart} /></section>
+          <aside className="box summary">
+            <h2>Récapitulatif</h2>
+            <CartTotals total={cart.total} />
+            <Link className="button button-wide" to="/commande">Passer la commande</Link>
+            <p className="hint">Le prix et le stock sont vérifiés à nouveau au moment de la commande.</p>
+            <Promises />
           </aside>
         </div>
       )}
-    </div>
+      {suggestions.length > 0 && <section className="section"><SectionHead title={cart?.items.length > 0 ? 'Pour compléter' : 'Pour commencer'} /><ProductGrid products={suggestions} /></section>}
+    </>
   )
 }

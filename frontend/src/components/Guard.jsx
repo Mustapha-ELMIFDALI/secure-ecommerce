@@ -6,9 +6,9 @@ import { Empty } from './ui.jsx'
 export default function Guard({ admin }) {
   const { user, isAdmin } = useSession()
   const location = useLocation()
-  if (!user) return <Navigate to="/connexion" replace state={{ from: location.pathname }} />
+  if (!user) return <Navigate to="/connexion" replace state={{ from: location.pathname + location.search }} />
   if (admin && !isAdmin) {
-    return <div className="wrap page"><Empty title="Page réservée à l'administration"><p>Votre compte n'a pas les droits nécessaires.</p></Empty></div>
+    return <div className="box"><Empty title="Page réservée à l'administration"><p className="muted">Votre compte n'a pas les droits nécessaires.</p></Empty></div>
   }
   return <Outlet />
 }
