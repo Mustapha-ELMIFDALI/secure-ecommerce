@@ -1,0 +1,23 @@
+-------------------------------------------------------------------------------
+Test set: ma.enset.securecommerce.SecurityIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.24 s -- in ma.enset.securecommerce.SecurityIntegrationTest
+
+OK  lesRequetesRefuseesParLePareFeuGardentLeFormatDErreurCommun  (0.601 s)
+OK  laRechercheTraiteLesInjectionsCommeDuTexteOuLesRefuse  (0.941 s)
+OK  lesJetonsInvalidesSontRefuses  (0.951 s)
+OK  lesMotsDePasseSontHachesEtLesPlusCourantsRefuses  (1.032 s)
+OK  corsEnTetesEtActuatorSontRestreints  (0.099 s)
+OK  lesCaracteresDeControleUnicodeSontRefuses  (1.325 s)
+OK  lesErreursNeRevelentAucunDetailTechnique  (0.039 s)
+OK  lesQuantitesInvalidesSontRefusees  (1.414 s)
+OK  lePrixEnvoyeParLeClientEstRefuseEtLeTotalVientDeLaBase  (0.676 s)
+OK  lesTentativesRepeteesSontBloqueesMemeEnParallele  (0.704 s)
+OK  uneCommandeNEstLisibleQueParSonProprietaireOuUnAdmin  (1.322 s)
+OK  leRoleNePeutPasEtreChoisiParLeClient  (0.583 s)
+OK  leMotDePasseEstVerifieTelQuel  (2.243 s)
+OK  unArticleDePanierNEstModifiableQueParSonProprietaire  (1.261 s)
+OK  lesRoutesAdminSontRefuseesAuxUtilisateurs  (0.909 s)
+OK  deuxCommandesSimultaneesNeVendentPasPlusQueLeStock  (1.196 s)
+OK  laDeconnexionEtLeChangementDeMotDePasseRevoquentLesJetons  (1.272 s)
+OK  lesMeilleuresVentesSuiventLesCommandesEtRestentRecherchables  (1.549 s)

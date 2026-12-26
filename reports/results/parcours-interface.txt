@@ -1,0 +1,31 @@
+OK    Accueil : quatre rayons de produits
+OK    Accueil : le compte à rebours avance
+OK    Mot de passe : la saisie peut être affichée
+OK    Volet du panier : se ferme et se rouvre
+OK    Notifications : ouvre, puis se ferme avec Échap
+OK    Article choisi en visiteur : dans le panier après l'inscription (2 × 349)
+OK    Favori choisi en visiteur : conservé
+OK    Filtre famille : 2 produits
+OK    Filtre prix : 3 produits
+OK    Filtre stock : le produit épuisé disparaît
+OK    Tri par prix croissant
+OK    Recherche « clé »
+OK    Volet du panier : total 2 × 349 + 2 × 59 = 816
+OK    Recherche interdite : message clair
+OK    Volet du panier : produit suggéré ajouté puis supprimé
+OK    Mes commandes sans session : renvoi vers la connexion
+OK    Favoris : un produit
+OK    Mobile : 10 pages sans débordement horizontal 
+OK    Mobile : image d'accueil verticale
+OK    Mobile : volets du panier et du menu
+OK    Mobile : deux produits par ligne
+OK    Notifications : la commande apparaît, puis passe en lue
+OK    Paramètres : nom modifié, en-tête à jour
+OK    Paramètres : données de l'appareil effacées
+OK    Tablette : menu réduit et panier en volet
+OK    USER sur /admin : page refusée
+OK    Parcours client complet, jusqu'à la déconnexion
+OK    Liens : 30 pages suivies, aucune introuvable 
+OK    Admin : ajout puis suppression d'un produit
+OK    Admin : commandes et utilisateurs
+OK    Aucune erreur dans la console 
