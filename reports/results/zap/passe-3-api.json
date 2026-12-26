@@ -1,0 +1,1041 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Sat, 26 Dec 2026 20:43:29",
+	"created": "2026-12-26T20:43:29.085907850Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://backend:8080",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "90"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "9"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.endpoint.ctype.application/problem+json",
+			"description": "Percentage of endpoints with content type application/problem+json",
+			"statistic": "98"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "63"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "11"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "12"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.endpoint.method.PUT",
+			"description": "Percentage of endpoints with method PUT",
+			"statistic": "7"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "79"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://backend:8080",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "2"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://backend:8080",
+			"@host": "backend",
+			"@port": "8080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "1",
+							"uri": "http://backend:8080/api/cart/items/10",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/10",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3267",
+							"uri": "http://backend:8080/api/cart/items/10/",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3274",
+							"uri": "http://backend:8080/api/products/10/",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/10\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://backend:8080",
+							"nodeName": "http:\/\/backend:8080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "3275",
+							"uri": "http://backend:8080/",
+							"nodeName": "http:\/\/backend:8080\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://backend:8080/4003621090920321970",
+							"nodeName": "http:\/\/backend:8080\/4003621090920321970",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "38",
+							"uri": "http://backend:8080/api",
+							"nodeName": "http:\/\/backend:8080\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3278",
+							"uri": "http://backend:8080/api/",
+							"nodeName": "http:\/\/backend:8080\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://backend:8080/api/3289799572775358801",
+							"nodeName": "http:\/\/backend:8080\/api\/3289799572775358801",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://backend:8080/api/admin",
+							"nodeName": "http:\/\/backend:8080\/api\/admin",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3279",
+							"uri": "http://backend:8080/api/admin/",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://backend:8080/api/admin/1025501970842907080",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/1025501970842907080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3763",
+							"uri": "http://backend:8080/api/admin/orders?page=0&=",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders (page)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "59",
+							"uri": "http://backend:8080/api/admin/orders?page=http%3A%2F%2Fwww.google.com%2F&size=20",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders (page,size)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3729",
+							"uri": "http://backend:8080/api/admin/orders?=&size=20",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders (size)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3281",
+							"uri": "http://backend:8080/api/admin/orders/",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "48",
+							"uri": "http://backend:8080/api/admin/orders/10",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3283",
+							"uri": "http://backend:8080/api/admin/orders/10/",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://backend:8080/api/admin/orders/10/1643718554427622904",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/10\/1643718554427622904",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3813",
+							"uri": "http://backend:8080/api/admin/orders/10/actuator/health",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/10\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://backend:8080/api/admin/orders/2449387476993211511",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/2449387476993211511",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3758",
+							"uri": "http://backend:8080/api/admin/users?page=0&=",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/users (page)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "62",
+							"uri": "http://backend:8080/api/admin/users?page=http%3A%2F%2Fwww.google.com%2F&size=20",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/users (page,size)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3727",
+							"uri": "http://backend:8080/api/admin/users?=&size=20",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/users (size)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3284",
+							"uri": "http://backend:8080/api/admin/users/",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/users\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "55",
+							"uri": "http://backend:8080/api/auth",
+							"nodeName": "http:\/\/backend:8080\/api\/auth",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3287",
+							"uri": "http://backend:8080/api/auth/",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://backend:8080/api/auth/7713923463932745779",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/7713923463932745779",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3286",
+							"uri": "http://backend:8080/api/cart/",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://backend:8080/api/cart/1917369119464372897",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/1917369119464372897",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "66",
+							"uri": "http://backend:8080/api/cart/items",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "3289",
+							"uri": "http://backend:8080/api/cart/items/",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "26",
+							"uri": "http://backend:8080/api/cart/items/3734151887666678609",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/3734151887666678609",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "405",
+							"otherinfo": ""
+						},
+						{
+							"id": "3290",
+							"uri": "http://backend:8080/api/orders/",
+							"nodeName": "http:\/\/backend:8080\/api\/orders\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://backend:8080/api/orders/10",
+							"nodeName": "http:\/\/backend:8080\/api\/orders\/10",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3291",
+							"uri": "http://backend:8080/api/orders/10/",
+							"nodeName": "http:\/\/backend:8080\/api\/orders\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://backend:8080/api/orders/215812181880333625",
+							"nodeName": "http:\/\/backend:8080\/api\/orders\/215812181880333625",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3788",
+							"uri": "http://backend:8080/api/products?search=ZAP&category=AUTHENTIFICATION&=&page=0&size=12",
+							"nodeName": "http:\/\/backend:8080\/api\/products (category,page,search,size)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://backend:8080/api/products?search=http%3A%2F%2Fwww.google.com%2F&category=AUTHENTIFICATION&sort=NOUVEAUTES&page=0&size=12",
+							"nodeName": "http:\/\/backend:8080\/api\/products (category,page,search,size,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3808",
+							"uri": "http://backend:8080/api/products?search=ZAP&category=AUTHENTIFICATION&sort=NOUVEAUTES&page=0&=",
+							"nodeName": "http:\/\/backend:8080\/api\/products (category,page,search,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3741",
+							"uri": "http://backend:8080/api/products?=&category=AUTHENTIFICATION&sort=NOUVEAUTES&page=0&size=12",
+							"nodeName": "http:\/\/backend:8080\/api\/products (category,page,size,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3800",
+							"uri": "http://backend:8080/api/products?search=ZAP&category=AUTHENTIFICATION&sort=NOUVEAUTES&=&size=12",
+							"nodeName": "http:\/\/backend:8080\/api\/products (category,search,size,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3774",
+							"uri": "http://backend:8080/api/products?search=ZAP&=&sort=NOUVEAUTES&page=0&size=12",
+							"nodeName": "http:\/\/backend:8080\/api\/products (page,search,size,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3293",
+							"uri": "http://backend:8080/api/products/",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3295",
+							"uri": "http://backend:8080/api/products/10/",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/10\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://backend:8080/api/products/6216958664628604090",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/6216958664628604090",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "89",
+							"uri": "http://backend:8080/api/users",
+							"nodeName": "http:\/\/backend:8080\/api\/users",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3297",
+							"uri": "http://backend:8080/api/users/",
+							"nodeName": "http:\/\/backend:8080\/api\/users\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://backend:8080/api/users/952372854012014083",
+							"nodeName": "http:\/\/backend:8080\/api\/users\/952372854012014083",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3296",
+							"uri": "http://backend:8080/api/users/me/",
+							"nodeName": "http:\/\/backend:8080\/api\/users\/me\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://backend:8080/api/admin/orders/10/status",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/10\/status ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://backend:8080/api/admin/orders/10/status",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/10\/status ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3266",
+							"uri": "http://backend:8080/api/admin/orders/10/status/",
+							"nodeName": "http:\/\/backend:8080\/api\/admin\/orders\/10\/status\/ ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "2425",
+							"uri": "http://backend:8080/computeMetadata/v1/",
+							"nodeName": "http:\/\/backend:8080\/computeMetadata\/v1\/ ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "2406",
+							"uri": "http://backend:8080/latest/meta-data/",
+							"nodeName": "http:\/\/backend:8080\/latest\/meta-data\/ ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "2480",
+							"uri": "http://backend:8080/metadata/instance",
+							"nodeName": "http:\/\/backend:8080\/metadata\/instance ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "2496",
+							"uri": "http://backend:8080/metadata/v1",
+							"nodeName": "http:\/\/backend:8080\/metadata\/v1 ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "2436",
+							"uri": "http://backend:8080/opc/v1/instance/",
+							"nodeName": "http:\/\/backend:8080\/opc\/v1\/instance\/ ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "2451",
+							"uri": "http://backend:8080/opc/v2/instance/",
+							"nodeName": "http:\/\/backend:8080\/opc\/v2\/instance\/ ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "2501",
+							"uri": "http://backend:8080/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/backend:8080\/openstack\/latest\/meta_data.json ()({status})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "403",
+							"otherinfo": ""
+						},
+						{
+							"id": "1690",
+							"uri": "http://backend:8080/api/auth/login",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://backend:8080/api/auth/login",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "401",
+							"otherinfo": ""
+						},
+						{
+							"id": "340",
+							"uri": "http://backend:8080/api/auth/login",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						},
+						{
+							"id": "3269",
+							"uri": "http://backend:8080/api/auth/login/",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/login\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://backend:8080/api/auth/register",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/register ()({name,email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "221",
+							"uri": "http://backend:8080/api/auth/register",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/register ()({name,email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "3263",
+							"uri": "http://backend:8080/api/auth/register/",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/register\/ ()({name,email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://backend:8080/api/cart/items",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items ()({productId,quantity})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3268",
+							"uri": "http://backend:8080/api/cart/items/",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/ ()({productId,quantity})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "634",
+							"uri": "http://backend:8080/api/orders",
+							"nodeName": "http:\/\/backend:8080\/api\/orders ()({recipientName,address,city})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://backend:8080/api/orders",
+							"nodeName": "http:\/\/backend:8080\/api\/orders ()({recipientName,address,city})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "409",
+							"otherinfo": ""
+						},
+						{
+							"id": "3265",
+							"uri": "http://backend:8080/api/orders/",
+							"nodeName": "http:\/\/backend:8080\/api\/orders\/ ()({recipientName,address,city})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "186",
+							"uri": "http://backend:8080/api/products",
+							"nodeName": "http:\/\/backend:8080\/api\/products ()({name,description,category,price,stock,imageUrl})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3273",
+							"uri": "http://backend:8080/api/products/",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/ ()({name,description,category,price,stock,imageUrl})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "33",
+							"uri": "http://backend:8080/api/cart/items/10",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/10 ()({quantity})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://backend:8080/api/cart/items/10",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/10 ()({quantity})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3264",
+							"uri": "http://backend:8080/api/cart/items/10/",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items\/10\/ ()({quantity})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "194",
+							"uri": "http://backend:8080/api/products/10",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/10 ()({name,description,category,price,stock,imageUrl})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://backend:8080/api/products/10",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/10 ()({name,description,category,price,stock,imageUrl})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "3272",
+							"uri": "http://backend:8080/api/products/10/",
+							"nodeName": "http:\/\/backend:8080\/api\/products\/10\/ ()({name,description,category,price,stock,imageUrl})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "635",
+							"uri": "http://backend:8080/api/users/me",
+							"nodeName": "http:\/\/backend:8080\/api\/users\/me ()({name})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3270",
+							"uri": "http://backend:8080/api/users/me/",
+							"nodeName": "http:\/\/backend:8080\/api\/users\/me\/ ()({name})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						}
+					],
+					"count": "82",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "13"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "139",
+							"uri": "http://backend:8080/api/auth/login",
+							"nodeName": "http:\/\/backend:8080\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=password</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "21"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "5",
+							"uri": "http://backend:8080/api/orders",
+							"nodeName": "http:\/\/backend:8080\/api\/orders",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://backend:8080/api/users/me",
+							"nodeName": "http:\/\/backend:8080\/api\/users\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://backend:8080/api/cart/items",
+							"nodeName": "http:\/\/backend:8080\/api\/cart\/items ()({productId,quantity})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://backend:8080/api/products",
+							"nodeName": "http:\/\/backend:8080\/api\/products ()({name,description,category,price,stock,imageUrl})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://backend:8080/api/users/me",
+							"nodeName": "http:\/\/backend:8080\/api\/users\/me ()({name})",
+							"method": "PUT",
+							"param": "",
+							"attack": "",
+							"evidence": "PUT ",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "16"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}
