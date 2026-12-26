@@ -1,0 +1,1986 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Secure E-Commerce API",
+  "description": "API de démonstration du projet de module n° 1 (Sécurité des applications, ENSET Mohammedia).",
+  "version": "1.0.0"
+ },
+ "servers": [
+  {
+   "url": "http://127.0.0.1:8480",
+   "description": "Generated server url"
+  }
+ ],
+ "security": [
+  {
+   "bearer": []
+  }
+ ],
+ "tags": [
+  {
+   "name": "Profil",
+   "description": "Compte de l'utilisateur connecté"
+  },
+  {
+   "name": "Panier",
+   "description": "Panier de l'utilisateur connecté"
+  },
+  {
+   "name": "Administration",
+   "description": "Réservé au rôle ADMIN"
+  }
+ ],
+ "paths": {
+  "/api/users/me": {
+   "get": {
+    "tags": [
+     "Profil"
+    ],
+    "summary": "Consulter son profil",
+    "description": "Rôle requis : USER ou ADMIN.",
+    "operationId": "me",
+    "responses": {
+     "200": {
+      "description": "Profil",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UserResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "Profil"
+    ],
+    "summary": "Modifier son nom",
+    "description": "Rôle requis : USER ou ADMIN. Le rôle et l'e-mail ne sont pas modifiables.",
+    "operationId": "update",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UpdateProfileRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Profil mis à jour",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UserResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides ou champ inconnu",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/users/me/password": {
+   "put": {
+    "tags": [
+     "Profil"
+    ],
+    "summary": "Changer son mot de passe",
+    "description": "Rôle requis : USER ou ADMIN. Révoque tous les jetons du compte.",
+    "operationId": "password",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangePasswordRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Mot de passe changé, reconnexion nécessaire"
+     },
+     "400": {
+      "description": "Nouveau mot de passe refusé",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Mot de passe actuel incorrect",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Trop de tentatives",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/products/{id}": {
+   "get": {
+    "tags": [
+     "Produits"
+    ],
+    "summary": "Consulter un produit",
+    "description": "Accès public.",
+    "operationId": "get",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "exclusiveMinimum": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Produit",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Identifiant invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Produit introuvable",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton fourni mais invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   },
+   "put": {
+    "tags": [
+     "Produits"
+    ],
+    "summary": "Modifier un produit",
+    "description": "Rôle requis : ADMIN.",
+    "operationId": "update_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "exclusiveMinimum": 0
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProductRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Produit modifié",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides ou champ inconnu",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Rôle ADMIN requis",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Produit introuvable",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Produits"
+    ],
+    "summary": "Supprimer un produit",
+    "description": "Rôle requis : ADMIN. Les commandes passées gardent le nom et le prix d'achat.",
+    "operationId": "delete",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "exclusiveMinimum": 0
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Produit supprimé"
+     },
+     "400": {
+      "description": "Identifiant invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Rôle ADMIN requis",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Produit introuvable",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cart/items/{id}": {
+   "put": {
+    "tags": [
+     "Panier"
+    ],
+    "summary": "Modifier une quantité",
+    "description": "Propriétaire uniquement. L'article d'un autre utilisateur répond 404.",
+    "operationId": "update_2",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "exclusiveMinimum": 0
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UpdateItemRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Quantité modifiée",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/CartItemResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides ou champ inconnu",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Article absent de votre panier",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Stock insuffisant",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Panier"
+    ],
+    "summary": "Retirer un article",
+    "description": "Propriétaire uniquement. L'article d'un autre utilisateur répond 404.",
+    "operationId": "remove",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "exclusiveMinimum": 0
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Article retiré"
+     },
+     "400": {
+      "description": "Identifiant invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Article absent de votre panier",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/products": {
+   "get": {
+    "tags": [
+     "Produits"
+    ],
+    "summary": "Lister et rechercher les produits",
+    "description": "Accès public.",
+    "operationId": "list",
+    "parameters": [
+     {
+      "name": "search",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "maxLength": 80,
+       "minLength": 0,
+       "pattern": "^[\\p{L}\\p{N} .,'’-]*$"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "AUTHENTIFICATION",
+        "CONFIDENTIALITE",
+        "STOCKAGE",
+        "PROTECTION"
+       ]
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "NOUVEAUTES",
+       "enum": [
+        "NOUVEAUTES",
+        "PRIX_CROISSANT",
+        "PRIX_DECROISSANT",
+        "NOM",
+        "MEILLEURES_VENTES"
+       ]
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 0,
+       "maximum": 10000,
+       "minimum": 0
+      }
+     },
+     {
+      "name": "size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 12,
+       "maximum": 50,
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Page de produits",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageResponseProductResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Paramètre invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton fourni mais invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   },
+   "post": {
+    "tags": [
+     "Produits"
+    ],
+    "summary": "Ajouter un produit",
+    "description": "Rôle requis : ADMIN.",
+    "operationId": "create",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProductRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Produit créé",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ProductResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides ou champ inconnu",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Rôle ADMIN requis",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/orders": {
+   "get": {
+    "tags": [
+     "Commandes"
+    ],
+    "summary": "Lister ses commandes",
+    "description": "Rôle requis : USER ou ADMIN. Ne renvoie que les 100 dernières commandes de l'appelant.",
+    "operationId": "mine",
+    "responses": {
+     "200": {
+      "description": "Commandes de l'appelant",
+      "content": {
+       "*/*": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/OrderSummary"
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Commandes"
+    ],
+    "summary": "Commander le contenu de son panier",
+    "description": "Rôle requis : USER ou ADMIN. Paiement simulé. Les prix et le total sont calculés par le serveur.",
+    "operationId": "create_1",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreateOrderRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Commande créée",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides ou champ inconnu (prix, total...)",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Panier vide ou stock insuffisant",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cart/items": {
+   "post": {
+    "tags": [
+     "Panier"
+    ],
+    "summary": "Ajouter un produit au panier",
+    "description": "Rôle requis : USER ou ADMIN. Si le produit est déjà présent, les quantités s'additionnent.",
+    "operationId": "add",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AddItemRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Article ajouté",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/CartItemResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides ou champ inconnu",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Produit introuvable",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Stock insuffisant ou quantité maximale dépassée",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/register": {
+   "post": {
+    "tags": [
+     "Authentification"
+    ],
+    "summary": "Créer un compte USER",
+    "description": "Accès public. Le rôle ne peut pas être choisi par le client.",
+    "operationId": "register",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Compte créé",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UserResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides ou champ inconnu",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Adresse déjà utilisée",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Trop de tentatives",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton fourni mais invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/auth/logout": {
+   "post": {
+    "tags": [
+     "Authentification"
+    ],
+    "summary": "Se déconnecter",
+    "description": "Rôle requis : USER ou ADMIN. Révoque tous les jetons du compte côté serveur.",
+    "operationId": "logout",
+    "responses": {
+     "204": {
+      "description": "Jetons révoqués"
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "tags": [
+     "Authentification"
+    ],
+    "summary": "Se connecter",
+    "description": "Accès public. Limité en nombre de tentatives par compte et par adresse IP.",
+    "operationId": "login",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Jeton JWT",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Données invalides",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Identifiants incorrects",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Trop de tentatives",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   }
+  },
+  "/api/admin/orders/{id}/status": {
+   "patch": {
+    "tags": [
+     "Administration"
+    ],
+    "summary": "Changer le statut d'une commande",
+    "description": "Rôle requis : ADMIN. PAYEE_DEMO vers EXPEDIEE ou ANNULEE, puis EXPEDIEE vers LIVREE.",
+    "operationId": "status",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "exclusiveMinimum": 0
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UpdateStatusRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Statut modifié",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/AdminOrderSummary"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Statut inconnu",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Rôle ADMIN requis",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Commande introuvable",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Transition non autorisée",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/orders/{id}": {
+   "get": {
+    "tags": [
+     "Commandes"
+    ],
+    "summary": "Consulter une commande",
+    "description": "Propriétaire ou ADMIN. La commande d'un autre utilisateur répond 404.",
+    "operationId": "get_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "exclusiveMinimum": 0
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Détail de la commande",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Identifiant invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Commande introuvable ou appartenant à un autre utilisateur",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cart": {
+   "get": {
+    "tags": [
+     "Panier"
+    ],
+    "summary": "Consulter son panier",
+    "description": "Rôle requis : USER ou ADMIN.",
+    "operationId": "get_2",
+    "responses": {
+     "200": {
+      "description": "Panier",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/CartResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/users": {
+   "get": {
+    "tags": [
+     "Administration"
+    ],
+    "summary": "Lister les utilisateurs",
+    "description": "Rôle requis : ADMIN. Aucune empreinte de mot de passe n'est renvoyée.",
+    "operationId": "users",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 0,
+       "maximum": 10000,
+       "minimum": 0
+      }
+     },
+     {
+      "name": "size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 20,
+       "maximum": 50,
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Page d'utilisateurs",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageResponseUserResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Paramètre invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Rôle ADMIN requis",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/orders": {
+   "get": {
+    "tags": [
+     "Administration"
+    ],
+    "summary": "Lister toutes les commandes",
+    "description": "Rôle requis : ADMIN.",
+    "operationId": "orders",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 0,
+       "maximum": 10000,
+       "minimum": 0
+      }
+     },
+     {
+      "name": "size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "default": 20,
+       "maximum": 50,
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Page de commandes",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/PageResponseAdminOrderSummary"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Paramètre invalide",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Jeton absent, invalide ou expiré",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Rôle ADMIN requis",
+      "content": {
+       "application/problem+json": {
+        "schema": {
+         "$ref": "#/components/schemas/Problem"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "UpdateProfileRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "example": "Alice Martin",
+      "maxLength": 80,
+      "minLength": 2,
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "UserResponse": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "name": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "USER",
+       "ADMIN"
+      ]
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "ChangePasswordRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "currentPassword": {
+      "type": "string",
+      "example": "ancienne-phrase-de-passe",
+      "maxLength": 64,
+      "minLength": 1
+     },
+     "newPassword": {
+      "type": "string",
+      "example": "nouvelle-phrase-de-passe",
+      "maxLength": 64,
+      "minLength": 10
+     }
+    },
+    "required": [
+     "currentPassword",
+     "newPassword"
+    ]
+   },
+   "ProductRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "example": "Clé de sécurité",
+      "maxLength": 120,
+      "minLength": 2,
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+     },
+     "description": {
+      "type": "string",
+      "example": "Clé physique pour la double authentification.",
+      "maxLength": 1000,
+      "minLength": 2,
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "AUTHENTIFICATION",
+       "CONFIDENTIALITE",
+       "STOCKAGE",
+       "PROTECTION"
+      ]
+     },
+     "price": {
+      "type": "number",
+      "example": 349.0,
+      "maximum": 99999.99,
+      "minimum": 0.01,
+      "multipleOf": 0.01
+     },
+     "stock": {
+      "type": "integer",
+      "format": "int32",
+      "example": 40,
+      "maximum": 100000,
+      "minimum": 0
+     },
+     "imageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "example": "/images/cle-usb-c.webp",
+      "pattern": "^/images/[a-z0-9-]{1,80}\\.(svg|png|jpg|webp)$"
+     }
+    },
+    "required": [
+     "category",
+     "description",
+     "name",
+     "price",
+     "stock"
+    ]
+   },
+   "ProductResponse": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "name": {
+      "type": "string"
+     },
+     "description": {
+      "type": "string"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "AUTHENTIFICATION",
+       "CONFIDENTIALITE",
+       "STOCKAGE",
+       "PROTECTION"
+      ]
+     },
+     "price": {
+      "type": "number"
+     },
+     "stock": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "imageUrl": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   },
+   "UpdateItemRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "quantity": {
+      "type": "integer",
+      "format": "int32",
+      "example": 3,
+      "maximum": 20,
+      "minimum": 1
+     }
+    },
+    "required": [
+     "quantity"
+    ]
+   },
+   "CartItemResponse": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "productId": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "productName": {
+      "type": "string"
+     },
+     "imageUrl": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "unitPrice": {
+      "type": "number"
+     },
+     "availableStock": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "quantity": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "lineTotal": {
+      "type": "number"
+     }
+    }
+   },
+   "CreateOrderRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "recipientName": {
+      "type": "string",
+      "example": "Alice Martin",
+      "maxLength": 80,
+      "minLength": 2,
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+     },
+     "address": {
+      "type": "string",
+      "example": "12 rue des Exemples",
+      "maxLength": 200,
+      "minLength": 5,
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+     },
+     "city": {
+      "type": "string",
+      "example": "Mohammedia",
+      "maxLength": 80,
+      "minLength": 2,
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+     }
+    },
+    "required": [
+     "address",
+     "city",
+     "recipientName"
+    ]
+   },
+   "OrderLine": {
+    "type": "object",
+    "properties": {
+     "productName": {
+      "type": "string"
+     },
+     "unitPrice": {
+      "type": "number"
+     },
+     "quantity": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "lineTotal": {
+      "type": "number"
+     }
+    }
+   },
+   "OrderResponse": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "total": {
+      "type": "number"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "PAYEE_DEMO",
+       "EXPEDIEE",
+       "LIVREE",
+       "ANNULEE"
+      ]
+     },
+     "recipientName": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "city": {
+      "type": "string"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/OrderLine"
+      }
+     }
+    }
+   },
+   "AddItemRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "productId": {
+      "type": "integer",
+      "format": "int64",
+      "example": 1,
+      "exclusiveMinimum": 0
+     },
+     "quantity": {
+      "type": "integer",
+      "format": "int32",
+      "example": 2,
+      "maximum": 20,
+      "minimum": 1
+     }
+    },
+    "required": [
+     "productId",
+     "quantity"
+    ]
+   },
+   "RegisterRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "example": "Alice Martin",
+      "maxLength": 80,
+      "minLength": 2,
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+     },
+     "email": {
+      "type": "string",
+      "format": "email",
+      "example": "alice@example.com",
+      "maxLength": 254,
+      "minLength": 0,
+      "pattern": "^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(\\.[A-Za-z0-9-]{1,63}){0,3}\\.[A-Za-z]{2,24}$"
+     },
+     "password": {
+      "type": "string",
+      "example": "une-phrase-de-passe-fictive",
+      "maxLength": 64,
+      "minLength": 10
+     }
+    },
+    "required": [
+     "email",
+     "name",
+     "password"
+    ]
+   },
+   "LoginRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "email": {
+      "type": "string",
+      "example": "alice@example.com",
+      "maxLength": 254,
+      "minLength": 1
+     },
+     "password": {
+      "type": "string",
+      "example": "une-phrase-de-passe-fictive",
+      "maxLength": 64,
+      "minLength": 1
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ]
+   },
+   "TokenResponse": {
+    "type": "object",
+    "properties": {
+     "accessToken": {
+      "type": "string"
+     },
+     "tokenType": {
+      "type": "string"
+     },
+     "expiresInSeconds": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "user": {
+      "$ref": "#/components/schemas/UserResponse"
+     }
+    }
+   },
+   "UpdateStatusRequest": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "PAYEE_DEMO",
+       "EXPEDIEE",
+       "LIVREE",
+       "ANNULEE"
+      ]
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "AdminOrderSummary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "customerName": {
+      "type": "string"
+     },
+     "customerEmail": {
+      "type": "string"
+     },
+     "total": {
+      "type": "number"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "PAYEE_DEMO",
+       "EXPEDIEE",
+       "LIVREE",
+       "ANNULEE"
+      ]
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "PageResponseProductResponse": {
+    "type": "object",
+    "properties": {
+     "content": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ProductResponse"
+      }
+     },
+     "page": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "size": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "totalElements": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "totalPages": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "OrderSummary": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "total": {
+      "type": "number"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "PAYEE_DEMO",
+       "EXPEDIEE",
+       "LIVREE",
+       "ANNULEE"
+      ]
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "CartResponse": {
+    "type": "object",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CartItemResponse"
+      }
+     },
+     "total": {
+      "type": "number"
+     }
+    }
+   },
+   "PageResponseUserResponse": {
+    "type": "object",
+    "properties": {
+     "content": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/UserResponse"
+      }
+     },
+     "page": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "size": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "totalElements": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "totalPages": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "PageResponseAdminOrderSummary": {
+    "type": "object",
+    "properties": {
+     "content": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdminOrderSummary"
+      }
+     },
+     "page": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "size": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "totalElements": {
+      "type": "integer",
+      "format": "int64"
+     },
+     "totalPages": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "Problem": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "status": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "detail": {
+      "type": "string"
+     },
+     "instance": {
+      "type": "string"
+     },
+     "errors": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "detail",
+     "status",
+     "title"
+    ]
+   }
+  },
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "JWT"
+   }
+  }
+ }
+}
