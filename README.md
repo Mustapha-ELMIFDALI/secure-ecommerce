@@ -53,6 +53,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Retiré : rien.
 - Test : `python tests/security/survente.py http://127.0.0.1:8483`. Version actuelle : 30 séries conformes sur 30, aucune survente, stock final toujours exact. Avant correction : 30 surventes sur 30, jusqu'à 40 unités vendues pour 10 en stock.
 
+### Vérification VULN-02 : requêtes mal formées
+
+- Ajouté : `tests/security/requetes_malformees.py`. 90 requêtes, dont 5 témoins valides, écrites octet par octet : paramètre sans nom, encodage invalide, multipart sans délimiteur, JSON tronqué, en-têtes invalides. Résultats dans `reports/results/requetes-malformees/`.
+- Retiré : rien.
+- Test : `python tests/security/requetes_malformees.py http://127.0.0.1:8483`. Version actuelle : 90 réponses conformes sur 90, aucune erreur 500, aucun détail technique divulgué. Avant correction : 78 sur 90, avec 12 erreurs 500.
+
 ## Livrables
 
 | Document | Fichier |

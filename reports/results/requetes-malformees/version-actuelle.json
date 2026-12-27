@@ -1,0 +1,819 @@
+{
+ "date": "2026-12-27T18:34:24",
+ "cible": "http://127.0.0.1:8483",
+ "total": 90,
+ "conformes": 90,
+ "erreurs_serveur": 0,
+ "resultats": [
+  {
+   "famille": "Témoin",
+   "test": "GET /api/products, requête normale",
+   "requete": "GET /api/products",
+   "attendu": "200",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "GET /api/products",
+   "requete": "GET /api/products?=false",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "GET /api/products",
+   "requete": "GET /api/products?search=%zz",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "GET /api/products",
+   "requete": "GET /api/products",
+   "attendu": "200/400/415",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Témoin",
+   "test": "GET /api/products/1, requête normale",
+   "requete": "GET /api/products/1",
+   "attendu": "200",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "GET /api/products/1",
+   "requete": "GET /api/products/1?=false",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "GET /api/products/1",
+   "requete": "GET /api/products/1?search=%zz",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "GET /api/products/1",
+   "requete": "GET /api/products/1",
+   "attendu": "200/400/415",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login?=false",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login?search=%zz",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register?=false",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register?search=%zz",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Témoin",
+   "test": "GET /api/cart, requête normale",
+   "requete": "GET /api/cart",
+   "attendu": "200",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "GET /api/cart",
+   "requete": "GET /api/cart?=false",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "GET /api/cart",
+   "requete": "GET /api/cart?search=%zz",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "GET /api/cart",
+   "requete": "GET /api/cart",
+   "attendu": "200/400/415",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Témoin",
+   "test": "GET /api/orders, requête normale",
+   "requete": "GET /api/orders",
+   "attendu": "200",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "GET /api/orders",
+   "requete": "GET /api/orders?=false",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "GET /api/orders",
+   "requete": "GET /api/orders?search=%zz",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "GET /api/orders",
+   "requete": "GET /api/orders",
+   "attendu": "200/400/415",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Témoin",
+   "test": "GET /api/users/me, requête normale",
+   "requete": "GET /api/users/me",
+   "attendu": "200",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "GET /api/users/me",
+   "requete": "GET /api/users/me?=false",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "GET /api/users/me",
+   "requete": "GET /api/users/me?search=%zz",
+   "attendu": "200/400",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "GET /api/users/me",
+   "requete": "GET /api/users/me",
+   "attendu": "200/400/415",
+   "code": 200,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items?=false",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items?search=%zz",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders?=false",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders?search=%zz",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Paramètre sans nom",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me?=false",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Encodage % invalide",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me?search=%zz",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Multipart sans délimiteur",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "JSON tronqué",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Corps vide",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Tableau au lieu d'un objet",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Valeur null",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "UTF-8 invalide",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Imbrication excessive",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu inconnu",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu illisible",
+   "test": "POST /api/auth/login",
+   "requete": "POST /api/auth/login",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "JSON tronqué",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Corps vide",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Tableau au lieu d'un objet",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Valeur null",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "UTF-8 invalide",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Imbrication excessive",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu inconnu",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu illisible",
+   "test": "POST /api/auth/register",
+   "requete": "POST /api/auth/register",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "JSON tronqué",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Corps vide",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Tableau au lieu d'un objet",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Valeur null",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "UTF-8 invalide",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Imbrication excessive",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu inconnu",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu illisible",
+   "test": "POST /api/cart/items",
+   "requete": "POST /api/cart/items",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "JSON tronqué",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Corps vide",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Tableau au lieu d'un objet",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Valeur null",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "UTF-8 invalide",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Imbrication excessive",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu inconnu",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu illisible",
+   "test": "POST /api/orders",
+   "requete": "POST /api/orders",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "JSON tronqué",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Corps vide",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Tableau au lieu d'un objet",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Valeur null",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "UTF-8 invalide",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Imbrication excessive",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu inconnu",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Type de contenu illisible",
+   "test": "PUT /api/users/me",
+   "requete": "PUT /api/users/me",
+   "attendu": "400/415",
+   "code": 415,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Nombre hors limites",
+   "requete": "GET /api/products/99999999999999999999",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Page non numérique",
+   "requete": "GET /api/products?page=abc",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Page négative",
+   "requete": "GET /api/products?page=-1",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Taille nulle",
+   "requete": "GET /api/products?size=0",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Page immense",
+   "requete": "GET /api/products?page=2147483647&size=50",
+   "attendu": "200/400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Tri inconnu",
+   "requete": "GET /api/products?sort=INCONNU",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Catégorie inconnue",
+   "requete": "GET /api/products?category=INCONNUE",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Caractère nul encodé",
+   "requete": "GET /api/products/%00",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Barre oblique encodée",
+   "requete": "GET /api/products/%2e%2e%2f1",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Adresse ou paramètre invalide",
+   "test": "Accolades non encodées",
+   "requete": "GET /api/products/{1}",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Protocole",
+   "test": "En-tête Accept illisible",
+   "requete": "GET /api/products",
+   "attendu": "200/400/406",
+   "code": 406,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Protocole",
+   "test": "Accept non pris en charge",
+   "requete": "GET /api/products",
+   "attendu": "406",
+   "code": 406,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Protocole",
+   "test": "Host absent",
+   "requete": "GET /api/products",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Protocole",
+   "test": "Content-Length invalide",
+   "requete": "POST /api/auth/login",
+   "attendu": "400",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  },
+  {
+   "famille": "Protocole",
+   "test": "En-tête de 20 000 caractères",
+   "requete": "GET /api/products",
+   "attendu": "400/431",
+   "code": 400,
+   "fuite": [],
+   "conforme": true
+  }
+ ]
+}
