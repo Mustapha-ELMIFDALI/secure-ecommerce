@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-27T19:18:58",
+ "cible": "http://127.0.0.1:8485",
+ "limite": 20,
+ "total": 9,
+ "conformes": 9,
+ "resultats": [
+  {
+   "test": "5 demandes invalides : refusées, et non comptées dans la limite",
+   "attendu": [
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "obtenu": [
+    400,
+    400,
+    400,
+    400,
+    400
+   ],
+   "conforme": true
+  },
+  {
+   "test": "40 inscriptions simultanées : comptes créés",
+   "attendu": 20,
+   "obtenu": 20,
+   "conforme": true
+  },
+  {
+   "test": "40 inscriptions simultanées : demandes refusées (429)",
+   "attendu": 20,
+   "obtenu": 20,
+   "conforme": true
+  },
+  {
+   "test": "Retry-After sur chaque refus, en secondes",
+   "attendu": [
+    "900"
+   ],
+   "obtenu": [
+    "900"
+   ],
+   "conforme": true
+  },
+  {
+   "test": "Nouvelle demande après la rafale",
+   "attendu": 429,
+   "obtenu": 429,
+   "conforme": true
+  },
+  {
+   "test": "Adresse IP falsifiée (X-Forwarded-For, Forwarded, X-Real-IP)",
+   "attendu": [
+    429,
+    429,
+    429
+   ],
+   "obtenu": [
+    429,
+    429,
+    429
+   ],
+   "conforme": true
+  },
+  {
+   "test": "Témoin : un compte créé peut se connecter",
+   "attendu": 200,
+   "obtenu": 200,
+   "conforme": true
+  },
+  {
+   "test": "Une demande refusée n'a créé aucun compte",
+   "attendu": 401,
+   "obtenu": 401,
+   "conforme": true
+  },
+  {
+   "test": "Témoin : le catalogue reste accessible",
+   "attendu": 200,
+   "obtenu": 200,
+   "conforme": true
+  }
+ ]
+}

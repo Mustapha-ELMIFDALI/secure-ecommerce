@@ -89,6 +89,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Retiré : rien.
 - Test : `tests/security/semgrep.sh passe-4`. Aucun résultat : 152 règles sur 56 fichiers du backend, 107 règles sur 36 fichiers du frontend, 56 règles sur 7 fichiers d'infrastructure. Même couverture qu'en passe 3, aucune erreur d'analyse.
 
+### Test de la limite d'inscription
+
+- Ajouté : `tests/security/inscriptions.py`. 40 inscriptions au même instant depuis une seule adresse IP, pour une limite de 20 comptes en 15 minutes. `scripts/audit-env.sh` accepte maintenant une limite d'inscription choisie. Résultats dans `reports/results/inscriptions/`.
+- Retiré : rien.
+- Test : `RATE_LIMIT_REGISTER_IP=20 scripts/audit-env.sh up limite 8485`, puis `python tests/security/inscriptions.py http://127.0.0.1:8485`, sur une instance neuve. 9 contrôles conformes sur 9 : 20 comptes créés, 20 refus 429 avec `Retry-After: 900`. Une adresse IP falsifiée (`X-Forwarded-For`) ne contourne pas la limite et une demande refusée ne crée aucun compte. Non testé : la réouverture des inscriptions après 15 minutes.
+
 ### Audit manuel avec Burp Suite
 
 - Ajouté : ce compte rendu de l'audit manuel du 27 décembre 2026, fait avec Burp Suite Community 2026.11.3 et le compte USER de Bob. Les 12 captures, jetons masqués, sont dans `docs/evidence/burp/`.
