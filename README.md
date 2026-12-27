@@ -77,6 +77,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Retiré : rien.
 - Test : les trois commandes lancées sur une copie neuve du dépôt. Installation réussie, aucune erreur de lint, build réussi. Le résultat de chaque push est dans l'onglet *Actions* du dépôt.
 
+### Vérification VULN-03 : caractères Unicode invisibles
+
+- Ajouté : `tests/security/unicode_invisible.py`. Les 65 caractères de contrôle Unicode, placés au début, au milieu et à la fin de 7 champs de texte, soit 1 365 requêtes. 28 textes légitimes (accents, arabe, japonais, émoji) servent de témoins. Résultats dans `reports/results/unicode/`.
+- Retiré : rien.
+- Test : `python tests/security/unicode_invisible.py http://127.0.0.1:8483`. Version actuelle : 1 365 refus sur 1 365 et 28 témoins acceptés sur 28. Avant correction : 693 refus sur 1 365, les 32 caractères de U+0080 à U+009F passaient partout. Limite mesurée : 24 autres caractères invisibles, comme l'espace de largeur nulle (U+200B) ou l'inversion du sens d'écriture (U+202E), sont acceptés dans les 7 champs (168 sur 168). La règle actuelle ne vise que les caractères de contrôle.
+
 ### Audit manuel avec Burp Suite
 
 - Ajouté : ce compte rendu de l'audit manuel du 27 décembre 2026, fait avec Burp Suite Community 2026.11.3 et le compte USER de Bob. Les 12 captures, jetons masqués, sont dans `docs/evidence/burp/`.
