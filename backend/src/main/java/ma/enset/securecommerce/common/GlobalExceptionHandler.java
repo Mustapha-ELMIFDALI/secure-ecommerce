@@ -6,6 +6,7 @@ import ma.enset.securecommerce.security.SecurityErrorHandler;
 import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.ConcurrencyFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -55,6 +56,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail integrity(DataIntegrityViolationException e) {
         log.warn("Contrainte de base de données violée", e);
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "L'opération entre en conflit avec l'état actuel des données.");
+    }
+
+    /** Deux requêtes simultanées sur la même ligne : la seconde est en conflit, le serveur n'est pas en panne. */
+    @ExceptionHandler(ConcurrencyFailureException.class)
+    ProblemDetail concurrent() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Ces données viennent de changer. Actualisez puis réessayez.");
     }
 
     @ExceptionHandler(TooManyRequestsException.class)

@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-27T20:34:22",
+ "cible": "http://127.0.0.1:8483",
+ "series": 1200,
+ "conformes": 1200,
+ "erreurs_500": 0,
+ "conflits_409": 617,
+ "resultats": [
+  {
+   "cas": "Retrait et ajout du même produit",
+   "series": 400,
+   "conformes": 400,
+   "codes": {
+    "201": 266,
+    "204": 400,
+    "409": 134
+   }
+  },
+  {
+   "cas": "Retrait et changement de quantité",
+   "series": 400,
+   "conformes": 400,
+   "codes": {
+    "200": 170,
+    "204": 400,
+    "404": 89,
+    "409": 141
+   }
+  },
+  {
+   "cas": "Deux retraits du même article",
+   "series": 400,
+   "conformes": 400,
+   "codes": {
+    "204": 400,
+    "404": 58,
+    "409": 342
+   }
+  }
+ ]
+}

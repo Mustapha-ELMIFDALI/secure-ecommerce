@@ -15,9 +15,12 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -70,6 +73,10 @@ class SecurityIntegrationTest {
     MockMvc mvc;
     @Autowired
     UserRepository users;
+    @Autowired
+    JdbcTemplate jdbc;
+    @Autowired
+    PlatformTransactionManager transactions;
 
     // --- Contrôle d'accès
 
@@ -253,6 +260,27 @@ class SecurityIntegrationTest {
             assertThat(codes).containsExactly(201, 409);
         }
         mvc.perform(get("/api/products/11")).andExpect(jsonPath("$.stock").value(2));
+    }
+
+    /** Le retrait reste en attente de validation jusqu'à ce que la modification soit bloquée derrière lui : la collision est certaine. */
+    @Test
+    void unArticleRetirePendantSaModificationDonneUnConflit() throws Exception {
+        String user = newUser();
+        long itemId = addToCart(user, 1, 1);
+        try (var pool = Executors.newSingleThreadExecutor()) {
+            var change = new TransactionTemplate(transactions).execute(tx -> {
+                jdbc.update("DELETE FROM cart_items WHERE id = ?", itemId);
+                var request = pool.submit(() -> call(put("/api/cart/items/" + itemId), user, "{\"quantity\":3}").andReturn().getResponse());
+                long limit = System.nanoTime() + 10_000_000_000L;
+                while (jdbc.queryForObject("SELECT count(*) FROM pg_locks WHERE NOT granted", Integer.class) == 0) {
+                    assertThat(System.nanoTime()).as("la modification doit attendre le retrait").isLessThan(limit);
+                    Thread.onSpinWait();
+                }
+                return request;
+            });
+            assertThat(change.get().getStatus()).isEqualTo(409);
+            assertThat(change.get().getContentAsString()).doesNotContain("Exception", "cart_items");
+        }
     }
 
     // --- Configuration

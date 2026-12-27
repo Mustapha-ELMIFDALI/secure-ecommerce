@@ -36,7 +36,7 @@ Voir [backend/README.md](backend/README.md) et [frontend/README.md](frontend/REA
 ## Tester
 
 ```bash
-cd backend && ./mvnw test                 # 18 tests d'intégration, base PostgreSQL jetable
+cd backend && ./mvnw test                 # 19 tests d'intégration, base PostgreSQL jetable
 python tests/ui/parcours.py               # 31 contrôles de l'interface dans Chrome
 python tests/security/scenarios.py        # 57 contrôles offensifs
 ```
@@ -69,7 +69,7 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 
 - Ajouté : la passe 4 d'OWASP ZAP 2.17.1, dans `reports/results/zap/passe-4-*`.
 - Retiré : rien.
-- Test : `tests/security/zap.sh http://127.0.0.1:8481 secure-ecommerce-audit-zap passe-4`. Analyse complète : 120 règles réussies sur l'API et 65 sur le frontend, comme en passe 3. Frontend : aucune alerte de niveau bas ou plus. API : une alerte de niveau bas, absente de la passe 3, une erreur 500 sur `POST /api/cart/items`. Cause lue dans le journal : l'article a disparu du panier pendant que la requête changeait sa quantité (`ObjectOptimisticLockingFailureException`). Une réponse 409 était attendue. Défaut non corrigé à ce jour.
+- Test : `tests/security/zap.sh http://127.0.0.1:8481 secure-ecommerce-audit-zap passe-4`. Analyse complète : 120 règles réussies sur l'API et 65 sur le frontend, comme en passe 3. Frontend : aucune alerte de niveau bas ou plus. API : une alerte de niveau bas, absente de la passe 3, une erreur 500 sur `POST /api/cart/items`. Cause lue dans le journal : l'article a disparu du panier pendant que la requête changeait sa quantité (`ObjectOptimisticLockingFailureException`). Une réponse 409 était attendue. Défaut corrigé ensuite : voir « Correction : conflit dans le panier ».
 
 ### GitHub Actions : lint et build du frontend
 
@@ -100,6 +100,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Ajouté : ce compte rendu de l'audit manuel du 27 décembre 2026, fait avec Burp Suite Community 2026.11.3 et le compte USER de Bob. Les 12 captures, jetons masqués, sont dans `docs/evidence/burp/`.
 - Retiré : rien.
 - Test : cinq requêtes modifiées à la main, selon la [procédure](docs/security-test-plan.md#5-procédure-burp-suite-community). Cinq refus sur cinq : commande d'Alice demandée par Bob (404), route ADMIN appelée par un USER (403), signature du jeton modifiée (401), quantité `-1` (400), total imposé (400). Témoin : Bob lit sa propre commande (200). Aucun nouveau défaut trouvé.
+
+### Correction : conflit dans le panier
+
+- Ajouté : une réponse 409 quand deux requêtes modifient la même ligne au même instant, dans `GlobalExceptionHandler`. Un test d'intégration où la collision est certaine, et `tests/security/panier.py`. Résultats dans `reports/results/panier/`.
+- Retiré : l'erreur 500 trouvée par la passe 4 de ZAP.
+- Test : `python tests/security/panier.py http://127.0.0.1:8483`. 1 200 séries où un article est retiré du panier pendant une autre requête. Avant correction : 711 erreurs 500. Après correction : aucune erreur 500, 617 conflits signalés par 409. `./mvnw test` : 19 tests réussis sur 19.
 
 ## Livrables
 
