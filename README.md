@@ -65,6 +65,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Retiré : rien.
 - Test : `python tests/security/entetes.py http://127.0.0.1:8483 http://127.0.0.1:5173`. Version actuelle : 21 réponses conformes sur 23. VULN-04 est bien corrigée : CORP sur l'API, COEP sur le frontend. Avant correction : 0 sur 23. Défaut restant, qui existait déjà : une adresse rejetée avant le traitement normal (`/api//products` par Spring, `%2f` par Tomcat) reçoit une réponse 400 neutre, mais sans aucun en-tête de sécurité.
 
+### Audit ZAP : nouvelle exécution
+
+- Ajouté : la passe 4 d'OWASP ZAP 2.17.1, dans `reports/results/zap/passe-4-*`.
+- Retiré : rien.
+- Test : `tests/security/zap.sh http://127.0.0.1:8481 secure-ecommerce-audit-zap passe-4`. Analyse complète : 120 règles réussies sur l'API et 65 sur le frontend, comme en passe 3. Frontend : aucune alerte de niveau bas ou plus. API : une alerte de niveau bas, absente de la passe 3, une erreur 500 sur `POST /api/cart/items`. Cause lue dans le journal : l'article a disparu du panier pendant que la requête changeait sa quantité (`ObjectOptimisticLockingFailureException`). Une réponse 409 était attendue. Défaut non corrigé à ce jour.
+
 ### Audit manuel avec Burp Suite
 
 - Ajouté : ce compte rendu de l'audit manuel du 27 décembre 2026, fait avec Burp Suite Community 2026.11.3 et le compte USER de Bob. Les 12 captures, jetons masqués, sont dans `docs/evidence/burp/`.

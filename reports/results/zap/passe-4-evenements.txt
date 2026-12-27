@@ -1,0 +1,10 @@
+     34 event=ACCESS_DENIED
+      1 event=ACCOUNT_CREATED
+    122 event=LOGIN_FAILED
+      1 event=LOGIN_SUCCEEDED
+      7 event=ORDER_CREATED
+    195 event=PRODUCT_CREATED
+      1 event=PRODUCT_DELETED
+      1 event=PRODUCT_UPDATED
+     99 event=RATE_LIMITED
+    122 event=UNAUTHENTICATED
