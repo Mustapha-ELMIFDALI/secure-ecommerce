@@ -314,7 +314,10 @@ class SecurityIntegrationTest {
         mvc.perform(request(HttpMethod.valueOf("QUERY"), "/api/products")).andExpect(status().isMethodNotAllowed())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
         mvc.perform(get(URI.create("/api/orders/a%3Bb"))).andExpect(status().isBadRequest())
-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Cross-Origin-Resource-Policy", "same-origin"))
+                .andExpect(header().string("Content-Security-Policy", containsString("default-src 'none'")));
     }
 
     // --- Outils

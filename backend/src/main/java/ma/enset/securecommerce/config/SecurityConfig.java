@@ -2,6 +2,7 @@ package ma.enset.securecommerce.config;
 
 import ma.enset.securecommerce.security.JwtUserConverter;
 import ma.enset.securecommerce.security.SecurityErrorHandler;
+import ma.enset.securecommerce.security.SecurityHeaders;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,7 +28,6 @@ import java.util.List;
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
-    private static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
     /** Swagger UI a besoin de ses propres scripts et styles. Activé seulement si SWAGGER_ENABLED=true. */
     private static final String SWAGGER_CSP = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
             + "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -56,7 +56,7 @@ public class SecurityConfig {
                         .authenticationEntryPoint(errors)
                         .accessDeniedHandler(errors))
                 .exceptionHandling(e -> e.authenticationEntryPoint(errors).accessDeniedHandler(errors));
-        return common(http, API_CSP).build();
+        return common(http, SecurityHeaders.API_CSP).build();
     }
 
     private HttpSecurity common(HttpSecurity http, String csp) throws Exception {
@@ -73,7 +73,7 @@ public class SecurityConfig {
                         .referrerPolicy(policy -> policy.policy(ReferrerPolicy.NO_REFERRER))
                         .frameOptions(frame -> frame.deny())
                         .crossOriginResourcePolicy(policy -> policy.policy(CrossOriginResourcePolicy.SAME_ORIGIN))
-                        .permissionsPolicyHeader(policy -> policy.policy("camera=(), microphone=(), geolocation=(), payment=()")));
+                        .permissionsPolicyHeader(policy -> policy.policy(SecurityHeaders.PERMISSIONS)));
     }
 
     @Bean

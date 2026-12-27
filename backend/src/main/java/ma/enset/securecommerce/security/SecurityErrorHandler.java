@@ -54,6 +54,7 @@ public class SecurityErrorHandler implements AuthenticationEntryPoint, AccessDen
     @Override
     public void handle(HttpServletRequest request, HttpServletResponse response, RequestRejectedException e) throws IOException {
         audit.log("REQUEST_REJECTED", null, "ip=" + request.getRemoteAddr());
+        SecurityHeaders.writeTo(response);   // le refus arrive avant le filtre qui ajoute les en-têtes
         if (METHODS.contains(request.getMethod())) {
             write(response, HttpStatus.BAD_REQUEST, "La requête est invalide.");
         } else {

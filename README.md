@@ -63,7 +63,7 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 
 - Ajouté : `tests/security/entetes.py`. 23 réponses contrôlées, erreurs comprises : 15 de l'API et 8 du frontend. Chaque en-tête doit être présent une seule fois, avec la valeur prévue. Résultats dans `reports/results/entetes/`.
 - Retiré : rien.
-- Test : `python tests/security/entetes.py http://127.0.0.1:8483 http://127.0.0.1:5173`. Version actuelle : 21 réponses conformes sur 23. VULN-04 est bien corrigée : CORP sur l'API, COEP sur le frontend. Avant correction : 0 sur 23. Défaut restant, qui existait déjà : une adresse rejetée avant le traitement normal (`/api//products` par Spring, `%2f` par Tomcat) reçoit une réponse 400 neutre, mais sans aucun en-tête de sécurité.
+- Test : `python tests/security/entetes.py http://127.0.0.1:8483 http://127.0.0.1:5173`. Version actuelle : 21 réponses conformes sur 23. VULN-04 est bien corrigée : CORP sur l'API, COEP sur le frontend. Avant correction : 0 sur 23. Défaut restant, qui existait déjà : une adresse rejetée avant le traitement normal (`/api//products` par Spring, `%2f` par Tomcat) reçoit une réponse 400 neutre, mais sans aucun en-tête de sécurité. Défaut corrigé ensuite : voir « Correction : en-têtes des requêtes refusées ».
 
 ### Audit ZAP : nouvelle exécution
 
@@ -106,6 +106,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Ajouté : une réponse 409 quand deux requêtes modifient la même ligne au même instant, dans `GlobalExceptionHandler`. Un test d'intégration où la collision est certaine, et `tests/security/panier.py`. Résultats dans `reports/results/panier/`.
 - Retiré : l'erreur 500 trouvée par la passe 4 de ZAP.
 - Test : `python tests/security/panier.py http://127.0.0.1:8483`. 1 200 séries où un article est retiré du panier pendant une autre requête. Avant correction : 711 erreurs 500. Après correction : aucune erreur 500, 617 conflits signalés par 409. `./mvnw test` : 19 tests réussis sur 19.
+
+### Correction : en-têtes des requêtes refusées
+
+- Ajouté : les en-têtes de sécurité sur les requêtes refusées par le pare-feu HTTP de Spring (`SecurityErrorHandler`) et par Tomcat (`TomcatErrorConfig`). Une 24e réponse dans `tests/security/entetes.py`. Résultats dans `reports/results/entetes/`.
+- Retiré : la page d'erreur HTML de Tomcat, remplacée par le format JSON commun.
+- Test : `python tests/security/entetes.py http://127.0.0.1:8483 http://127.0.0.1:5173`. Avant correction : 21 réponses conformes sur 24. Après correction : 24 sur 24. `./mvnw test` : 19 tests réussis sur 19.
 
 ## Livrables
 
