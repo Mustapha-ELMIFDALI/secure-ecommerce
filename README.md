@@ -43,6 +43,16 @@ python tests/security/scenarios.py        # 57 contrôles offensifs
 
 Semgrep, Schemathesis, ZAP et Burp : voir le [plan de tests](docs/security-test-plan.md). Les parcours créent des comptes et des commandes fictifs. Pour retrouver une base neuve : `docker compose down -v`, puis `docker compose up`.
 
+## Vérifications
+
+Les vérifications par script se lancent sur une instance jetable : `scripts/audit-env.sh up verif 8483`, puis `scripts/audit-env.sh down verif`. « Avant correction » désigne le commit `e3d2115`.
+
+### Vérification VULN-01 : survente du stock
+
+- Ajouté : `tests/security/survente.py`. Dix clients commandent le même produit au même instant, par le réseau. Trois cas (1, 6 et 10 unités en stock), dix séries par cas. Résultats dans `reports/results/survente/`.
+- Retiré : rien.
+- Test : `python tests/security/survente.py http://127.0.0.1:8483`. Version actuelle : 30 séries conformes sur 30, aucune survente, stock final toujours exact. Avant correction : 30 surventes sur 30, jusqu'à 40 unités vendues pour 10 en stock.
+
 ## Livrables
 
 | Document | Fichier |

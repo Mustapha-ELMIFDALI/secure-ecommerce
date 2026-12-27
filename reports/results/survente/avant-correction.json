@@ -1,0 +1,610 @@
+{
+ "date": "2026-12-27T18:32:58",
+ "cible": "http://127.0.0.1:8484",
+ "clients_simultanes": 10,
+ "series": 30,
+ "conformes": 0,
+ "surventes": 30,
+ "resultats": [
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    409,
+    409
+   ],
+   "vendu": 8,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    409
+   ],
+   "vendu": 9,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 1,
+   "quantite_par_client": 1,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 10,
+   "stock_final": 0,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 6,
+   "quantite_par_client": 2,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 20,
+   "stock_final": 4,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  },
+  {
+   "stock_initial": 10,
+   "quantite_par_client": 4,
+   "codes": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+   ],
+   "vendu": 40,
+   "stock_final": 6,
+   "survente": true,
+   "conforme": false
+  }
+ ]
+}
