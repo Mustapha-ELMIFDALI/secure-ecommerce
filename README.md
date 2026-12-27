@@ -59,6 +59,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Retiré : rien.
 - Test : `python tests/security/requetes_malformees.py http://127.0.0.1:8483`. Version actuelle : 90 réponses conformes sur 90, aucune erreur 500, aucun détail technique divulgué. Avant correction : 78 sur 90, avec 12 erreurs 500.
 
+### Vérification VULN-04 : en-têtes de sécurité
+
+- Ajouté : `tests/security/entetes.py`. 23 réponses contrôlées, erreurs comprises : 15 de l'API et 8 du frontend. Chaque en-tête doit être présent une seule fois, avec la valeur prévue. Résultats dans `reports/results/entetes/`.
+- Retiré : rien.
+- Test : `python tests/security/entetes.py http://127.0.0.1:8483 http://127.0.0.1:5173`. Version actuelle : 21 réponses conformes sur 23. VULN-04 est bien corrigée : CORP sur l'API, COEP sur le frontend. Avant correction : 0 sur 23. Défaut restant, qui existait déjà : une adresse rejetée avant le traitement normal (`/api//products` par Spring, `%2f` par Tomcat) reçoit une réponse 400 neutre, mais sans aucun en-tête de sécurité.
+
 ### Audit manuel avec Burp Suite
 
 - Ajouté : ce compte rendu de l'audit manuel du 27 décembre 2026, fait avec Burp Suite Community 2026.11.3 et le compte USER de Bob. Les 12 captures, jetons masqués, sont dans `docs/evidence/burp/`.

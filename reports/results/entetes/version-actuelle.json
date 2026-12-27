@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-27T19:20:29",
+ "api": "http://127.0.0.1:8483",
+ "frontend": "http://127.0.0.1:5173",
+ "total": 23,
+ "conformes": 21,
+ "resultats": [
+  {
+   "cible": "API",
+   "reponse": "Liste publique",
+   "requete": "GET /api/products",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Fiche publique",
+   "requete": "GET /api/products/1",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "État du service",
+   "requete": "GET /actuator/health",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Connexion réussie",
+   "requete": "POST /api/auth/login",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Profil connecté",
+   "requete": "GET /api/users/me",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Paramètre invalide",
+   "requete": "GET /api/products?page=abc",
+   "code": 400,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "JSON tronqué",
+   "requete": "POST /api/auth/login",
+   "code": 400,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Adresse rejetée par le pare-feu HTTP de Spring",
+   "requete": "GET /api//products",
+   "code": 400,
+   "ecarts": [
+    "X-Content-Type-Options : absent",
+    "X-Frame-Options : absent",
+    "Referrer-Policy : absent",
+    "Permissions-Policy : absent",
+    "Cross-Origin-Resource-Policy : absent",
+    "Content-Security-Policy : absent",
+    "Cache-Control : absent"
+   ],
+   "conforme": false
+  },
+  {
+   "cible": "API",
+   "reponse": "Adresse rejetée par Tomcat, avant Spring",
+   "requete": "GET /api/products/%2e%2e%2f1",
+   "code": 400,
+   "ecarts": [
+    "X-Content-Type-Options : absent",
+    "X-Frame-Options : absent",
+    "Referrer-Policy : absent",
+    "Permissions-Policy : absent",
+    "Cross-Origin-Resource-Policy : absent",
+    "Content-Security-Policy : absent",
+    "Cache-Control : absent"
+   ],
+   "conforme": false
+  },
+  {
+   "cible": "API",
+   "reponse": "Sans jeton",
+   "requete": "GET /api/orders",
+   "code": 401,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Jeton invalide",
+   "requete": "GET /api/orders",
+   "code": 401,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Route ADMIN avec un compte USER",
+   "requete": "GET /api/admin/users",
+   "code": 403,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Origine inconnue",
+   "requete": "GET /api/products",
+   "code": 403,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Produit inexistant",
+   "requete": "GET /api/products/999999",
+   "code": 404,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "API",
+   "reponse": "Type de contenu refusé",
+   "requete": "POST /api/auth/login",
+   "code": 415,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "Accueil",
+   "requete": "GET /",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "Page React",
+   "requete": "GET /panier",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "robots.txt",
+   "requete": "GET /robots.txt",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "Fichier .js",
+   "requete": "GET /assets/index-CAIE_Qar.js",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "Fichier .css",
+   "requete": "GET /assets/index-D-cZLBxT.css",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "Image",
+   "requete": "GET /images/cle-usb-c.webp",
+   "code": 200,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "Fichier inexistant",
+   "requete": "GET /assets/inexistant.js",
+   "code": 404,
+   "ecarts": [],
+   "conforme": true
+  },
+  {
+   "cible": "Frontend",
+   "reponse": "Méthode refusée",
+   "requete": "POST /",
+   "code": 405,
+   "ecarts": [],
+   "conforme": true
+  }
+ ]
+}
