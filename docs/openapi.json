@@ -1386,7 +1386,7 @@
       "example": "Alice Martin",
       "maxLength": 80,
       "minLength": 2,
-      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF\\uFFF9-\\uFFFB<>]+$"
      }
     },
     "required": [
@@ -1450,14 +1450,14 @@
       "example": "Clé de sécurité",
       "maxLength": 120,
       "minLength": 2,
-      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF\\uFFF9-\\uFFFB<>]+$"
      },
      "description": {
       "type": "string",
       "example": "Clé physique pour la double authentification.",
       "maxLength": 1000,
       "minLength": 2,
-      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF\\uFFF9-\\uFFFB<>]+$"
      },
      "category": {
       "type": "string",
@@ -1597,21 +1597,21 @@
       "example": "Alice Martin",
       "maxLength": 80,
       "minLength": 2,
-      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF\\uFFF9-\\uFFFB<>]+$"
      },
      "address": {
       "type": "string",
       "example": "12 rue des Exemples",
       "maxLength": 200,
       "minLength": 5,
-      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF\\uFFF9-\\uFFFB<>]+$"
      },
      "city": {
       "type": "string",
       "example": "Mohammedia",
       "maxLength": 80,
       "minLength": 2,
-      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF\\uFFF9-\\uFFFB<>]+$"
      }
     },
     "required": [
@@ -1710,7 +1710,7 @@
       "example": "Alice Martin",
       "maxLength": 80,
       "minLength": 2,
-      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F<>]+$"
+      "pattern": "^(?=.*\\S)[^\\x00-\\x1F\\x7F-\\x9F\\u00AD\\u061C\\u180E\\u200B-\\u200F\\u2028-\\u202E\\u2060-\\u206F\\uFEFF\\uFFF9-\\uFFFB<>]+$"
      },
      "email": {
       "type": "string",

@@ -36,7 +36,7 @@ Voir [backend/README.md](backend/README.md) et [frontend/README.md](frontend/REA
 ## Tester
 
 ```bash
-cd backend && ./mvnw test                 # 19 tests d'intégration, base PostgreSQL jetable
+cd backend && ./mvnw test                 # 20 tests d'intégration, base PostgreSQL jetable
 python tests/ui/parcours.py               # 31 contrôles de l'interface dans Chrome
 python tests/security/scenarios.py        # 57 contrôles offensifs
 ```
@@ -81,7 +81,7 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 
 - Ajouté : `tests/security/unicode_invisible.py`. Les 65 caractères de contrôle Unicode, placés au début, au milieu et à la fin de 7 champs de texte, soit 1 365 requêtes. 28 textes légitimes (accents, arabe, japonais, émoji) servent de témoins. Résultats dans `reports/results/unicode/`.
 - Retiré : rien.
-- Test : `python tests/security/unicode_invisible.py http://127.0.0.1:8483`. Version actuelle : 1 365 refus sur 1 365 et 28 témoins acceptés sur 28. Avant correction : 693 refus sur 1 365, les 32 caractères de U+0080 à U+009F passaient partout. Limite mesurée : 24 autres caractères invisibles, comme l'espace de largeur nulle (U+200B) ou l'inversion du sens d'écriture (U+202E), sont acceptés dans les 7 champs (168 sur 168). La règle actuelle ne vise que les caractères de contrôle.
+- Test : `python tests/security/unicode_invisible.py http://127.0.0.1:8483`. Version actuelle : 1 365 refus sur 1 365 et 28 témoins acceptés sur 28. Avant correction : 693 refus sur 1 365, les 32 caractères de U+0080 à U+009F passaient partout. Limite mesurée : 24 autres caractères invisibles, comme l'espace de largeur nulle (U+200B) ou l'inversion du sens d'écriture (U+202E), sont acceptés dans les 7 champs (168 sur 168). La règle testée ici ne vise que les caractères de contrôle. Limite levée ensuite : voir « Correction : caractères invisibles ».
 
 ### Audit Semgrep : nouvelle exécution
 
@@ -112,6 +112,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Ajouté : les en-têtes de sécurité sur les requêtes refusées par le pare-feu HTTP de Spring (`SecurityErrorHandler`) et par Tomcat (`TomcatErrorConfig`). Une 24e réponse dans `tests/security/entetes.py`. Résultats dans `reports/results/entetes/`.
 - Retiré : la page d'erreur HTML de Tomcat, remplacée par le format JSON commun.
 - Test : `python tests/security/entetes.py http://127.0.0.1:8483 http://127.0.0.1:5173`. Avant correction : 21 réponses conformes sur 24. Après correction : 24 sur 24. `./mvnw test` : 19 tests réussis sur 19.
+
+### Correction : caractères invisibles
+
+- Ajouté : le refus de 34 autres caractères invisibles dans les 7 champs de texte : largeur nulle, sens d'écriture, séparateurs de ligne (`Patterns.TEXT`). Le contrat OpenAPI est à jour. Un test d'intégration et 238 requêtes dans `tests/security/unicode_invisible.py`. Résultats dans `reports/results/unicode/`.
+- Retiré : les émojis composés, comme une famille, car ils contiennent le caractère invisible U+200D. Les émojis simples restent acceptés.
+- Test : `python tests/security/unicode_invisible.py http://127.0.0.1:8483`. Avant correction : 0 refus sur 238. Après correction : 238 sur 238. Les 1 365 caractères de contrôle restent refusés et les 28 textes légitimes acceptés. `./mvnw test` : 20 tests réussis sur 20.
 
 ## Livrables
 

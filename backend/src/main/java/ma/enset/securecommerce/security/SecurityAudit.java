@@ -15,7 +15,7 @@ public class SecurityAudit {
 
     /** Empêche l'injection de fausses lignes de journal. */
     private static String clean(String value) {
-        String oneLine = value.replaceAll("[\\p{Cc}\\p{Zl}\\p{Zp}\"]", "_");
+        String oneLine = value.replaceAll("[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}\"]", "_");
         return oneLine.length() > 200 ? oneLine.substring(0, 200) : oneLine;
     }
 }

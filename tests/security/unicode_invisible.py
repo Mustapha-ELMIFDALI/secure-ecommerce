@@ -1,6 +1,6 @@
-"""Vérifie VULN-03 : aucun champ de texte n'accepte de caractère de contrôle Unicode (U+0000 à U+001F, U+007F à U+009F).
+"""Vérifie VULN-03 : aucun champ de texte n'accepte de caractère de contrôle Unicode (U+0000 à U+001F, U+007F à U+009F),
+ni d'autre caractère invisible (largeur nulle, sens d'écriture, séparateurs de ligne).
 Usage : python tests/security/unicode_invisible.py [http://127.0.0.1:8483] [nom-du-resultat]
-Les autres caractères invisibles (largeur nulle, sens d'écriture) sont mesurés à part : la règle de l'application n'en parle pas.
 À lancer sur une instance jetable (scripts/audit-env.sh) : le script crée des comptes, un produit et des commandes fictifs."""
 import json
 import pathlib
@@ -20,7 +20,7 @@ if urllib.parse.urlparse(BASE).hostname not in ("localhost", "127.0.0.1"):
 ENV = dict(re.findall(r"^([A-Z_]+)=(.*)$", (ROOT / ".env").read_text(encoding="utf-8"), re.M))
 PASSWORD = "phrase-fictive-unicode"
 CONTROLS = [*range(0x00, 0x20), *range(0x7F, 0xA0)]
-OTHERS = [0x00AD, 0x061C, *range(0x200B, 0x2010), 0x2028, 0x2029, *range(0x202A, 0x202F), *range(0x2060, 0x2065), *range(0x2066, 0x206A), 0xFEFF]
+OTHERS = [0x00AD, 0x061C, 0x180E, *range(0x200B, 0x2010), *range(0x2028, 0x202F), *range(0x2060, 0x2065), *range(0x2066, 0x2070), 0xFEFF, *range(0xFFF9, 0xFFFC)]
 PLACES = {"début": "{}Texte fictif", "milieu": "Texte{}fictif", "fin": "Texte fictif{}"}
 LEGITIMATE = ["Zoé Lefèvre-Ñandú", "مصطفى", "山田太郎 東京都", "O’Connor 😀"]
 rows = []
@@ -93,23 +93,23 @@ for field in FIELDS:
             for place in places:
                 status = send(field, PLACES[place].format(chr(point)))
                 rows.append({"famille": family, "champ": field, "caractere": f"U+{point:04X}", "position": place, "code": status,
-                             "conforme": status == 400 if family == "Contrôle" else None})
+                             "conforme": status == 400})
 need(204, "DELETE", f"/api/products/{product}", token=admin)
 
 out = ROOT / "reports/results/unicode"
 out.mkdir(parents=True, exist_ok=True)
 control, witness, other = ([r for r in rows if r["famille"] == f] for f in ("Contrôle", "Témoin", "Autre invisible"))
-accepted = [r for r in other if r["code"] in (200, 201)]
 summary = {"controle_total": len(control), "controle_refuses": sum(r["conforme"] for r in control), "temoins_total": len(witness),
-           "temoins_acceptes": sum(r["conforme"] for r in witness), "autres_invisibles_total": len(other), "autres_invisibles_acceptes": len(accepted)}
+           "temoins_acceptes": sum(r["conforme"] for r in witness), "autres_invisibles_total": len(other),
+           "autres_invisibles_refuses": sum(r["conforme"] for r in other)}
 # Une ligne par résultat : le fichier reste lisible malgré le nombre de requêtes.
 lines = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows)
 head = json.dumps({"date": datetime.now().isoformat(timespec="seconds"), "cible": BASE, **summary}, ensure_ascii=False)
 (out / f"{NAME}.json").write_text(f'{head[:-1]}, "resultats": [\n{lines}\n]}}\n', encoding="utf-8", newline="\n")
 print(f"Caractères de contrôle : {summary['controle_refuses']}/{len(control)} refusés")
 print(f"Textes légitimes : {summary['temoins_acceptes']}/{len(witness)} acceptés")
-print(f"Autres caractères invisibles : {len(accepted)}/{len(other)} acceptés")
-missed = sorted({r["caractere"] for r in control if not r["conforme"]})
+print(f"Autres caractères invisibles : {summary['autres_invisibles_refuses']}/{len(other)} refusés")
+missed = sorted({r["caractere"] for r in control + other if not r["conforme"]})
 if missed:
-    print(f"ECART {len(missed)} caractères de contrôle acceptés, de {missed[0]} à {missed[-1]}")
-sys.exit(any(not r["conforme"] for r in control + witness))
+    print(f"ECART {len(missed)} caractères acceptés, de {missed[0]} à {missed[-1]}")
+sys.exit(any(not r["conforme"] for r in rows))

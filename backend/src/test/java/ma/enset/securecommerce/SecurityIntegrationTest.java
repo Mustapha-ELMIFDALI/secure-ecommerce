@@ -247,6 +247,17 @@ class SecurityIntegrationTest {
     }
 
     @Test
+    void lesCaracteresInvisiblesSontRefuses() throws Exception {
+        String user = newUser();
+        for (String hidden : new String[] {"\\u00ad", "\\u200b", "\\u200d", "\\u2028", "\\u202e", "\\u2066", "\\ufeff"}) {
+            call(put("/api/users/me"), user, "{\"name\":\"Nom" + hidden + "fictif\"}").andExpect(status().isBadRequest());
+        }
+        for (String name : new String[] {"Zoé Lefèvre-Ñandú", "مصطفى", "O’Connor 😀"}) {
+            call(put("/api/users/me"), user, "{\"name\":\"" + name + "\"}").andExpect(status().isOk());
+        }
+    }
+
+    @Test
     void deuxCommandesSimultaneesNeVendentPasPlusQueLeStock() throws Exception {
         String first = newUser();
         String second = newUser();
