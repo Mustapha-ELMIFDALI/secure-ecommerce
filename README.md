@@ -59,6 +59,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Retiré : rien.
 - Test : `python tests/security/requetes_malformees.py http://127.0.0.1:8483`. Version actuelle : 90 réponses conformes sur 90, aucune erreur 500, aucun détail technique divulgué. Avant correction : 78 sur 90, avec 12 erreurs 500.
 
+### Audit manuel avec Burp Suite
+
+- Ajouté : ce compte rendu de l'audit manuel du 27 décembre 2026, fait avec Burp Suite Community 2026.11.3 et le compte USER de Bob. Les 12 captures, jetons masqués, sont dans `docs/evidence/burp/`.
+- Retiré : rien.
+- Test : cinq requêtes modifiées à la main, selon la [procédure](docs/security-test-plan.md#5-procédure-burp-suite-community). Cinq refus sur cinq : commande d'Alice demandée par Bob (404), route ADMIN appelée par un USER (403), signature du jeton modifiée (401), quantité `-1` (400), total imposé (400). Témoin : Bob lit sa propre commande (200). Aucun nouveau défaut trouvé.
+
 ## Livrables
 
 | Document | Fichier |
