@@ -71,6 +71,12 @@ Les vérifications par script se lancent sur une instance jetable : `scripts/aud
 - Retiré : rien.
 - Test : `tests/security/zap.sh http://127.0.0.1:8481 secure-ecommerce-audit-zap passe-4`. Analyse complète : 120 règles réussies sur l'API et 65 sur le frontend, comme en passe 3. Frontend : aucune alerte de niveau bas ou plus. API : une alerte de niveau bas, absente de la passe 3, une erreur 500 sur `POST /api/cart/items`. Cause lue dans le journal : l'article a disparu du panier pendant que la requête changeait sa quantité (`ObjectOptimisticLockingFailureException`). Une réponse 409 était attendue. Défaut non corrigé à ce jour.
 
+### GitHub Actions : lint et build du frontend
+
+- Ajouté : `.github/workflows/frontend.yml`. À chaque push : `npm ci`, `npm run lint`, puis `npm run build` avec Node.js 24. Droits en lecture seule, aucun secret, actions fixées par empreinte.
+- Retiré : rien.
+- Test : les trois commandes lancées sur une copie neuve du dépôt. Installation réussie, aucune erreur de lint, build réussi. Le résultat de chaque push est dans l'onglet *Actions* du dépôt.
+
 ### Audit manuel avec Burp Suite
 
 - Ajouté : ce compte rendu de l'audit manuel du 27 décembre 2026, fait avec Burp Suite Community 2026.11.3 et le compte USER de Bob. Les 12 captures, jetons masqués, sont dans `docs/evidence/burp/`.
