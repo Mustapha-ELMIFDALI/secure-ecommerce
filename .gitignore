@@ -12,3 +12,6 @@ __pycache__/
 *.burp
 *.session
 reports/raw/
+# Fichiers temporaires des outils de test
+.hypothesis/
+.schemathesis/

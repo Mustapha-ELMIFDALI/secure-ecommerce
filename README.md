@@ -1,0 +1,72 @@
+# Secure E-Commerce
+
+Boutique de démonstration et audit de sécurité. Projet de module n° 1, *Sécurité des applications*, ENSET Mohammedia, Université Hassan II de Casablanca.
+
+Groupe : Mustapha Elmifdali, Oussama Felouach, Ayoub Elhouani.
+
+> Application fictive. Aucun paiement réel, aucune donnée réelle. Les tests offensifs ne doivent viser que votre propre instance locale.
+
+## Lancer l'application
+
+Prérequis : Docker Desktop et Node.js 20 ou plus.
+
+```bash
+node scripts/init-env.mjs        # crée .env avec des secrets aléatoires
+docker compose up --build        # premier lancement : plusieurs minutes
+```
+
+| Adresse | Contenu |
+|---|---|
+| http://localhost:5173 | Boutique |
+| http://localhost:8480/swagger-ui/index.html | Documentation interactive de l'API |
+| http://localhost:8480/v3/api-docs | Contrat OpenAPI |
+
+Comptes fictifs : `admin@example.com`, `alice@example.com`, `bob@example.com`. Leurs mots de passe sont dans votre fichier `.env` (`DEMO_*_PASSWORD`).
+
+Si le port 8480 est pris, changez `API_PORT` dans `.env` puis relancez avec `--build`. Pour tout arrêter : `docker compose down` (ajoutez `-v` pour effacer aussi la base).
+
+## Développer
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db   # PostgreSQL sur localhost:5439
+```
+
+Voir [backend/README.md](backend/README.md) et [frontend/README.md](frontend/README.md).
+
+## Tester
+
+```bash
+cd backend && ./mvnw test                 # 18 tests d'intégration, base PostgreSQL jetable
+python tests/ui/parcours.py               # 31 contrôles de l'interface dans Chrome
+python tests/security/scenarios.py        # 57 contrôles offensifs
+```
+
+Semgrep, Schemathesis, ZAP et Burp : voir le [plan de tests](docs/security-test-plan.md). Les parcours créent des comptes et des commandes fictifs. Pour retrouver une base neuve : `docker compose down -v`, puis `docker compose up`.
+
+## Livrables
+
+| Document | Fichier |
+|---|---|
+| Rapport technique | `reports/rapport_technique_secure_ecommerce_FR.docx` et `.pdf`, source `reports/rapport_technique_FR.md` |
+| Rapport d'audit | `reports/rapport_audit_secure_ecommerce_FR.docx` et `.pdf`, source `reports/rapport_audit_FR.md` |
+| Présentation | `presentation/presentation_secure_ecommerce_FR.pptx` |
+| Architecture, STRIDE, plan de tests | [architecture](docs/architecture.md), [STRIDE](docs/threat-model-stride.md), [plan de tests](docs/security-test-plan.md) |
+| API | [documentation](docs/api-documentation.md), [contrat OpenAPI](docs/openapi.json) |
+| Matrice ASVS | [28 exigences](docs/asvs-matrix.md) |
+| Résultats bruts des outils | `reports/results/` |
+| Captures de l'audit manuel Burp Suite | `docs/evidence/burp/` |
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `backend/` | API Spring Boot, migrations, tests d'intégration |
+| `frontend/` | Interface React |
+| `docs/` | Architecture, STRIDE, plan de tests, API, matrice ASVS, captures et diagrammes |
+| `tests/` | Scripts de test rejouables (scénarios, Semgrep, Schemathesis, ZAP, interface) |
+| `reports/` | Rapports et résultats bruts des outils |
+| `presentation/` | Support de soutenance |
+
+## Secrets
+
+`.env` est ignoré par Git et ne doit jamais être publié. `.env.example` ne contient aucun secret. Avant de publier le dépôt, vérifiez avec `git status --ignored` que `.env` est bien ignoré.
